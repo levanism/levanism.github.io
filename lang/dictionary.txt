@@ -11,7 +11,7 @@ Verb ku cover
 Noun kuba building
 Verb tim show, teach
 Adjective ma delicious, good
-Adjective ba unpalatable, bad
+Adjective bu unpalatable, bad
 Noun ka god
 Noun pat fire
 Noun Isar Isar
