@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Dictionary">
+
+    <title>Dictionary</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f6f8;
+            color: #202938;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #10243b;
+            color: white;
+            padding: 28px 20px;
+        }
+
+        header h1 {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .dictionary {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .dictionary th,
+        .dictionary td {
+            padding: 13px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e8ebef;
+        }
+
+        .dictionary th {
+            background: #edf1f5;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .dictionary tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pos {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 4px;
+            background: #e9eef5;
+            color: #304966;
+            font-size: 12px;
+        }
+
+        .word {
+            font-weight: 600;
+        }
+
+        .pronunciation {
+            color: #66758a;
+            font-family: serif;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .dictionary th,
+            .dictionary td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Dictionary</h1>
+    </header>
+
+    <main>
+        <div class="table-wrapper">
+            <table class="dictionary">
+                <thead>
+                    <tr>
+                        <th>Part of Speech</th>
+                        <th>Word</th>
+                        <th>English Translation</th>
+                        <th>Pronunciation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    
+                <tr>
+                    <td><span class="pos">Adjective</span></td>
+                    <td class="word">liw</td>
+                    <td>great</td>
+                    <td class="pronunciation">/lev/</td>
+                </tr>
+        
+
+                <tr>
+                    <td><span class="pos">Suffix</span></td>
+                    <td class="word">-an</td>
+                    <td>land of -</td>
+                    <td class="pronunciation"></td>
+                </tr>
+        
+
+                <tr>
+                    <td><span class="pos">Noun</span></td>
+                    <td class="word">Liwan</td>
+                    <td>Levan</td>
+                    <td class="pronunciation">/levan/</td>
+                </tr>
+        
+
+                <tr>
+                    <td><span class="pos">Adjective</span></td>
+                    <td class="word">sam</td>
+                    <td>peaceful, united, single</td>
+                    <td class="pronunciation"></td>
+                </tr>
+        
+
+                <tr>
+                    <td><span class="pos">Verb</span></td>
+                    <td class="word">sammi</td>
+                    <td>be peaceful, unite, be one</td>
+                    <td class="pronunciation"></td>
+                </tr>
+        
+
+                <tr>
+                    <td><span class="pos">Interjection</span></td>
+                    <td class="word">sammika</td>
+                    <td>hello</td>
+                    <td class="pronunciation"></td>
+                </tr>
+        
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
