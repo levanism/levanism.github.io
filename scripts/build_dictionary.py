@@ -47,6 +47,8 @@ def load_dictionary():
                 "pronunciation": pronunciation
             })
 
+    entries.sort(key=lambda entry: entry["word"].casefold())
+
     return entries
 
 
