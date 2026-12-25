@@ -299,6 +299,48 @@
       color: white;
     }
 
+    .language {
+      background: var(--background);
+    }
+
+    .language-content {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .language-content p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .language-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .language-link {
+      display: inline-block;
+      min-width: 190px;
+      padding: 13px 25px;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .language-link:hover {
+      background: var(--gold);
+      color: var(--background);
+    }
+
     .closing {
       padding: 110px 24px;
       background: var(--surface);
@@ -602,12 +644,41 @@
       </div>
     </section>
 
+    <section class="section language">
+      <div class="section-inner language-content">
+        <div class="section-heading">
+          <div class="eyebrow">The Language of Levan</div>
+          <h2>Levanic</h2>
+        </div>
+
+        <p>
+          Levanic is the language of the Levan people and an important
+          part of the cultural and linguistic heritage associated with
+          Levan. Within the historical and linguistic framework presented
+          by Levanism, it is regarded as the Proto-World language.
+        </p>
+
+        <p>
+          Levanic has its own writing system, a developing vocabulary,
+          and a detailed grammatical structure. Its grammar describes
+          its sounds, word formation, inflection, and sentence structure,
+          while the dictionary provides English translations and
+          individual word pronunciations.
+        </p>
+
+        <div class="language-links">
+          <a class="language-link" href="lang/">EXPLORE THE LANGUAGE</a>
+          <a class="language-link" href="lang/dictionary/">OPEN THE DICTIONARY</a>
+        </div>
+      </div>
+    </section>
+
     <section class="scripture">
       <div class="section-inner">
         <div class="eyebrow">Everyday Concerns</div>
         <h2>When Life Feels Difficult</h2>
         <p class="scripture-description">A collection of compassionate reflections on worries, relationships, loss, faith, and the many difficulties of everyday life.</p>
-        <a class="scripture-link" href="concerns/index.html">EXPLORE EVERYDAY CONCERNS</a>
+        <a class="scripture-link" href="concerns/">EXPLORE EVERYDAY CONCERNS</a>
       </div>
     </section>
 
