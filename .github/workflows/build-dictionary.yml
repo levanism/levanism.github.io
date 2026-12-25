@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-dictionary-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,11 +41,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          # Rebase onto the latest main before generating and committing.
+          git fetch origin main
+          git rebase origin/main
+
+          python scripts/build_dictionary.py
+          python scripts/set_favicon.py
+
           git add -A
 
           if git diff --cached --quiet; then
             echo "No changes detected."
           else
             git commit -m "Build dictionary HTML"
-            git push
+            git push origin HEAD:main
           fi
