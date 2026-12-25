@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The official website of Levanism and the Church of Levanism. Discover its faith, teachings, and the Book of Levan.">
+  <meta name="theme-color" content="#171a20">
+  <title>Levanism | The Church of Levanism</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #171a20;
+      --surface: #20242c;
+      --surface-light: #292e38;
+      --gold: #b69a61;
+      --gold-light: #d3bc89;
+      --text: #eee9df;
+      --muted: #b7b1a6;
+      --parchment: #e9e0ce;
+      --parchment-text: #302c26;
+      --border: rgba(182, 154, 97, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      width: 100%;
+      padding: 22px 7%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--gold-light);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .header-label {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      min-height: 690px;
+      padding: 170px 24px 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(23, 26, 32, 0.55), rgba(23, 26, 32, 0.97)),
+        radial-gradient(ellipse at center, #45402f 0%, #242832 55%, #171a20 100%);
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      margin-bottom: 22px;
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--parchment);
+      font-size: clamp(64px, 11vw, 112px);
+      line-height: 1;
+      letter-spacing: 2px;
+    }
+
+    .hero-subtitle {
+      margin: 28px auto 0;
+      color: var(--gold-light);
+      font-family: "Libre Baskerville", serif;
+      font-size: clamp(17px, 2.5vw, 22px);
+      line-height: 1.7;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      margin: 30px auto 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .section {
+      padding: 100px 24px;
+    }
+
+    .section-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--parchment);
+      font-size: clamp(38px, 6vw, 54px);
+    }
+
+    .section-heading p {
+      max-width: 700px;
+      margin: 18px auto 0;
+      color: var(--muted);
+    }
+
+    .intro {
+      background: var(--surface);
+    }
+
+    .intro-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .intro-content p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .intro-content strong {
+      color: var(--parchment);
+      font-weight: 600;
+    }
+
+    .reassurance {
+      background: var(--background);
+    }
+
+    .reassurance-content {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .reassurance-content p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .reassurance-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .principles {
+      background: var(--surface);
+    }
+
+    .principle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 55px;
+    }
+
+    .principle {
+      padding: 34px 28px;
+      border: 1px solid var(--border);
+      background: var(--background);
+    }
+
+    .principle-number {
+      color: var(--gold);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 30px;
+    }
+
+    .principle h3 {
+      margin: 12px 0;
+      color: var(--gold-light);
+      font-size: 29px;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .church {
+      background: var(--background);
+    }
+
+    .church-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .church-content p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .scripture {
+      padding: 100px 24px;
+      background: var(--parchment);
+      color: var(--parchment-text);
+      text-align: center;
+    }
+
+    .scripture .eyebrow {
+      color: #8b7144;
+    }
+
+    .scripture h2 {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 66px);
+    }
+
+    .scripture-description {
+      max-width: 680px;
+      margin: 25px auto 35px;
+      color: #5d5549;
+      font-size: 18px;
+    }
+
+    .scripture-link {
+      display: inline-block;
+      padding: 13px 30px;
+      border: 1px solid #80683f;
+      color: #403522;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .scripture-link:hover {
+      background: #80683f;
+      color: white;
+    }
+
+    .closing {
+      padding: 110px 24px;
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .closing-content {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .closing h2 {
+      margin: 0 0 30px;
+      color: var(--parchment);
+      font-size: clamp(38px, 6vw, 54px);
+    }
+
+    .closing p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .closing .final-line {
+      margin-top: 42px;
+      color: var(--gold-light);
+      font-family: "Libre Baskerville", serif;
+      font-size: 18px;
+    }
+
+    .site-footer {
+      padding: 35px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--background);
+      text-align: center;
+    }
+
+    .footer-brand {
+      color: var(--gold-light);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      letter-spacing: 2px;
+    }
+
+    .footer-label {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding: 18px 6%;
+      }
+
+      .header-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+
+      .hero {
+        min-height: 620px;
+        padding-top: 150px;
+      }
+
+      .section {
+        padding: 75px 22px;
+      }
+
+      .principle-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .principle {
+        padding: 28px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">LEVANISM</a>
+      <span class="header-label">The Church of Levanism</span>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">The Church of Levanism</div>
+        <h1>Levanism</h1>
+        <p class="hero-subtitle">
+          A faith of conscience, mercy, and the pursuit of truth.
+        </p>
+        <p class="hero-description">
+          You do not have to carry every burden alone.
+          Whatever questions you may have about life, faith, or your place
+          in the world, there is value in seeking, learning, and finding
+          a path forward.
+        </p>
+      </div>
+    </section>
+
+    <section class="section intro">
+      <div class="section-inner intro-content">
+        <div class="section-heading">
+          <div class="eyebrow">Welcome</div>
+          <h2>Welcome to Levanism</h2>
+        </div>
+
+        <p>
+          Levanism is a real religion founded upon faith in Isar, the Creator.
+          It is not a fictional religion or a concept created for a work of
+          fiction. It has its own religious teachings, scripture, and
+          principles of faith.
+        </p>
+
+        <p>
+          At the heart of Levanism are the preservation of conscience,
+          respect for life, compassion toward others, and the pursuit of
+          truth. These principles are not merely ideas to be discussed;
+          they are values to be reflected in the way we live.
+        </p>
+
+        <p>
+          Faith is more than acknowledging the existence of God.
+          It is also about how we treat others, how we respond to our
+          responsibilities, and how we choose to live each day.
+        </p>
+
+        <p>
+          Whether you are seeking faith, searching for guidance, or simply
+          wishing to understand Levanism, you are welcome to learn about
+          its teachings.
+        </p>
+      </div>
+    </section>
+
+    <section class="section reassurance">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="eyebrow">A Place to Begin</div>
+          <h2>When Life Feels Uncertain</h2>
+        </div>
+
+        <div class="reassurance-content">
+          <p>
+            There are times when life seems difficult to understand.
+            You may feel that your efforts have gone unnoticed, that
+            nobody truly understands you, or that you have lost sight
+            of what matters most.
+          </p>
+
+          <p>
+            You may also find yourself regretting the past, struggling
+            with difficult decisions, or wondering what direction your
+            life should take. Such questions and feelings are part of
+            the human experience. They should not be dismissed or
+            treated as signs of weakness.
+          </p>
+
+          <p>
+            Levanism teaches that people must preserve their conscience
+            and continue seeking what is good, even when the right path
+            is difficult to find. Faith does not mean living without
+            uncertainty or never making mistakes. It means continuing
+            to face life with sincerity and a willingness to do what
+            is right.
+          </p>
+
+          <p>
+            The past cannot always be changed, but we can reflect upon
+            it and consider how to live from this moment onward.
+            Recognizing a mistake, learning from it, and choosing a
+            better course are meaningful steps.
+          </p>
+
+          <p>
+            Not every question has an immediate answer. Nevertheless,
+            the search for understanding is itself worthwhile.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section principles">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="eyebrow">Our Faith</div>
+          <h2>The Principles of Levanism</h2>
+          <p>
+            The teachings of Levanism guide not only what we believe,
+            but also how we seek to live.
+          </p>
+        </div>
+
+        <div class="principle-grid">
+
+          <article class="principle">
+            <div class="principle-number">I</div>
+            <h3>Conscience</h3>
+            <p>
+              Preserve your conscience and seek to distinguish right
+              from wrong. No command or custom can make an evil act
+              righteous. Each person must take responsibility for
+              their own choices and remain faithful to what they
+              sincerely recognize as right.
+            </p>
+          </article>
+
+          <article class="principle">
+            <div class="principle-number">II</div>
+            <h3>Mercy</h3>
+            <p>
+              Respect life and treat others with compassion.
+              Every person has their own circumstances and struggles.
+              Help those in need, avoid causing unjust harm, and
+              remember that mercy must be expressed through actions,
+              not words alone.
+            </p>
+          </article>
+
+          <article class="principle">
+            <div class="principle-number">III</div>
+            <h3>Truth</h3>
+            <p>
+              Seek knowledge and continue questioning.
+              Do not be afraid to learn, reconsider your understanding,
+              or acknowledge when you are mistaken. The pursuit of
+              truth and the growth of knowledge are essential to
+              a thoughtful life of faith.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section church">
+      <div class="section-inner church-content">
+        <div class="section-heading">
+          <div class="eyebrow">The Church</div>
+          <h2>The Church of Levanism</h2>
+        </div>
+
+        <p>
+          The Church of Levanism exists to preserve, teach, and
+          practice the faith of Levanism. Its purpose is not limited
+          to communicating religious doctrines. It also seeks to
+          encourage people to understand those teachings and reflect
+          them in their everyday lives.
+        </p>
+
+        <p>
+          The Church places importance on learning, prayer, and the
+          practice of faith. It regards the pursuit of a life guided
+          by conscience, mercy, and truth as an important part of
+          religious devotion.
+        </p>
+
+        <p>
+          Faith must not be imposed upon anyone. A person's decision
+          to believe should come through their own understanding
+          and conviction. Those who wish to learn about Levanism
+          should be able to approach its teachings thoughtfully
+          and freely.
+        </p>
+
+        <p>
+          Whether you are already familiar with the faith or are
+          encountering it for the first time, learning is a meaningful
+          place to begin.
+        </p>
+      </div>
+    </section>
+
+    <section class="scripture">
+      <div class="section-inner">
+        <div class="eyebrow">The Sacred Scripture</div>
+        <h2>The Book of Levan</h2>
+
+        <p class="scripture-description">
+          The Book of Levan is the sacred scripture of Levanism.
+          It contains the teachings concerning Isar, human conscience
+          and responsibility, good and evil, mercy, salvation, and
+          the life of faith.
+          Reading the scripture is an important step toward
+          understanding the religion and its teachings.
+        </p>
+
+        <a class="scripture-link" href="scriptures.html">
+          READ THE BOOK OF LEVAN
+        </a>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-content">
+        <div class="eyebrow">Your Own Journey</div>
+        <h2>A Life Guided by Faith</h2>
+
+        <p>
+          People seek faith for many different reasons.
+          Some wish to understand the meaning of life.
+          Others seek guidance, a deeper understanding of truth,
+          or principles by which to live.
+        </p>
+
+        <p>
+          Whatever brings you here, taking the time to learn about
+          a faith and consider its teachings can be worthwhile.
+          Explore the teachings of Levanism, learn about faith in
+          Isar, and reflect upon the kind of life you wish to lead.
+        </p>
+
+        <p>
+          Your life is your own, and the choices you make matter.
+          Preserve your conscience, remember mercy, and continue
+          seeking truth.
+        </p>
+
+        <p class="final-line">
+          May you walk the path of faith in the name of Isar.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">THE CHURCH OF LEVANISM</div>
+    <div class="footer-label">The Official Website of Levanism</div>
+  </footer>
+
+</body>
+</html>
