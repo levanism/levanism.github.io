@@ -47,8 +47,6 @@ def load_dictionary():
                 "pronunciation": pronunciation
             })
 
-    entries.sort(key=lambda entry: entry["word"].casefold())
-
     return entries
 
 
@@ -199,12 +197,25 @@ def generate_html(entries):
 """
 
 
+def sort_dictionary_file():
+    original = SOURCE.read_text(encoding="utf-8-sig")
+    lines = original.splitlines()
+    lines.sort(key=lambda line: line.strip().split(maxsplit=2)[1].casefold())
+    sorted_content = "\\n".join(lines)
+
+    if original.endswith("\\n"):
+        sorted_content += "\\n"
+
+    SOURCE.write_text(sorted_content, encoding="utf-8")
+
+
 def main():
     if not SOURCE.exists():
         raise FileNotFoundError(
             f"Dictionary source not found: {SOURCE}"
         )
 
+    sort_dictionary_file()
     entries = load_dictionary()
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
