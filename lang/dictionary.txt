@@ -1,17 +1,19 @@
-Suffix -an land of -
-Noun anu land
-Noun ba place
-Verb bi live, exist
-Adjective bu unpalatable, bad
-Noun Isar Isar
-Noun ka god
-Verb ku cover
-Noun kuba building
 Adjective liw great ^ /lev/
+Suffix -an land of -
 Noun Liwan Levan ^ /levan/
-Adjective ma delicious, good
-Noun pat fire
 Adjective sam peaceful, united, single
 Verb sammi be peaceful, unite, be one
 Interjection sammika hello
+Noun anu land
+Verb bi live, exist
+Noun ba place
+Verb ku cover
+Noun kuba building
 Verb tim show, teach
+Adjective ma delicious, good
+Adjective bu unpalatable, bad
+Noun kal god
+Noun pat fire
+Noun Isar Isar
+Verb is exist
+Noun ar moving, power
