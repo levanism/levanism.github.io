@@ -5,3 +5,7 @@ Adjective sam peaceful, united, single
 Verb sammi be peaceful, unite, be one
 Interjection sammika hello
 Noun anu land
+Verb bi live, exist
+Noun ba place
+Verb ku cover
+Noun kuba building
