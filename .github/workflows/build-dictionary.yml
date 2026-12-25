@@ -30,12 +30,6 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Generate dictionary HTML
-        run: python scripts/build_dictionary.py
-
-      - name: Set favicon on all HTML pages
-        run: python scripts/set_favicon.py
-
       - name: Commit generated HTML
         run: |
           git config user.name "github-actions[bot]"
