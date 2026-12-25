@@ -1,3 +1,6 @@
 Adjective liw great ^ /lev/
 Suffix -an land of -
 Noun Liwan Levan ^ /levan/
+Adjective sam peaceful, united, single
+Verb sammi be peaceful, unite, be one
+Interjection sammika hello
