@@ -1,1 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A grammatical description of Levanic, the language of the Levan people.">
+  <title>The Grammar of Levanic</title>
+  <style>
+    @font-face {
+      font-family: "Levanic Script";
+      src: url("./font.otf") format("opentype");
+      font-display: swap;
+    }
 
+    :root {
+      --navy: #172536;
+      --navy-light: #24384d;
+      --gold: #b69a61;
+      --paper: #f7f5ef;
+      --white: #ffffff;
+      --ink: #252a30;
+      --muted: #68717b;
+      --line: #dedbd2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 30px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 76px 24px 68px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: bold;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: normal;
+    }
+
+    h1 {
+      margin: 14px 0;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      color: #d9dfe5;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      max-width: 650px;
+    }
+
+    .hero-note {
+      margin-top: 32px;
+      padding-left: 18px;
+      border-left: 2px solid var(--gold);
+      color: #e5e7e9;
+      max-width: 720px;
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 48px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 52px;
+      align-items: start;
+    }
+
+    nav {
+      position: sticky;
+      top: 24px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      padding: 22px 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    nav h2 {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+
+    nav ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    nav li {
+      margin: 5px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    nav a:hover {
+      color: #987a40;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    section {
+      margin-bottom: 58px;
+      scroll-margin-top: 28px;
+    }
+
+    section > h2 {
+      margin: 0 0 22px;
+      padding-bottom: 12px;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      font-size: 2rem;
+    }
+
+    h3 {
+      margin: 30px 0 10px;
+      color: var(--navy-light);
+      font-size: 1.35rem;
+    }
+
+    p {
+      margin: 12px 0;
+    }
+
+    .lead {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.16rem;
+    }
+
+    .statement {
+      margin: 24px 0;
+      padding: 22px 25px;
+      background: #eeece5;
+      border-left: 4px solid var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    code {
+      padding: 2px 5px;
+      background: #eeece5;
+      border-radius: 3px;
+      font-family: "Courier New", monospace;
+    }
+
+    .example {
+      margin: 18px 0;
+      padding: 18px 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .example p {
+      margin: 5px 0;
+    }
+
+    .levanic-script {
+      font-family: "Levanic Script", serif;
+      font-size: 1.5rem;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 30px 24px;
+      background: var(--navy);
+      color: #d9dfe5;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 28px;
+      }
+
+      nav {
+        position: static;
+        max-height: none;
+      }
+
+      nav ol {
+        columns: 2;
+      }
+
+      .hero {
+        padding: 58px 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav ol {
+        columns: 1;
+      }
+
+      section > h2 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Language of the Levan People</div>
+    <h1>Levanic</h1>
+    <p class="subtitle">The Grammar of Levanic</p>
+    <p class="hero-note">
+      Levanic is the language of the Levan people and the Proto-World language.
+      This grammar describes its sounds, structure, and rules of expression.
+    </p>
+  </div>
+</header>
+
+<div class="layout">
+  <nav aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#phonology">Phonology</a></li>
+      <li><a href="#phonotactics">Phonotactics</a></li>
+      <li><a href="#morphology">Morphology</a></li>
+      <li><a href="#nouns">Nouns</a></li>
+      <li><a href="#pronouns">Pronouns</a></li>
+      <li><a href="#adjectives">Adjectives and Adverbs</a></li>
+      <li><a href="#numerals">Numerals</a></li>
+      <li><a href="#verbs">Verbs</a></li>
+      <li><a href="#adpositions">Adpositions</a></li>
+      <li><a href="#sentences">Sentence Structure</a></li>
+      <li><a href="#questions">Questions and Negation</a></li>
+      <li><a href="#demonstratives">Demonstratives</a></li>
+      <li><a href="#comparison">Comparison</a></li>
+      <li><a href="#coordination">Coordination</a></li>
+      <li><a href="#relative">Relative Clauses</a></li>
+      <li><a href="#possession">Possession and Existence</a></li>
+      <li><a href="#wordformation">Word Formation</a></li>
+      <li><a href="#reduplication">Reduplication</a></li>
+      <li><a href="#orthography">Orthography</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="introduction">
+      <h2>1. Introduction</h2>
+      <p class="lead">
+        Levanic is the language of the Levan people and the Proto-World language.
+      </p>
+      <p>
+        This grammar presents the phonological, morphological, and syntactic
+        structure of Levanic. It describes the language as a coherent system,
+        establishing the rules by which words are formed and sentences are
+        constructed.
+      </p>
+      <p>
+        Levanic is predominantly agglutinative. Grammatical relationships are
+        expressed through suffixes and independent particles. Its basic
+        sentence order is subject–object–verb.
+      </p>
+    </section>
+
+    <section id="phonology">
+      <h2>2. Phonology</h2>
+
+      <h3>2.1. Vowels</h3>
+      <p>Levanic has three vowel phonemes.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Front</th><th>Central</th><th>Back</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>/i/</td><td>/a/</td><td>/u/</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.2. Consonants</h3>
+      <p>Levanic has eleven consonant phonemes.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Place</th>
+              <th>Stops</th>
+              <th>Nasals</th>
+              <th>Fricatives</th>
+              <th>Approximants</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Bilabial</td><td>/p/</td><td>/m/</td><td></td><td>/w/</td></tr>
+            <tr><td>Alveolar</td><td>/t/</td><td>/n/</td><td>/s/</td><td>/l/, /r/</td></tr>
+            <tr><td>Velar</td><td>/k/</td><td></td><td></td><td></td></tr>
+            <tr><td>Glottal</td><td></td><td></td><td>/h/</td><td></td></tr>
+            <tr><td>Palatal</td><td></td><td></td><td></td><td>/j/</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.3. Phonetic Realization</h3>
+      <p>
+        The phoneme /r/ is realized as an alveolar tap [ɾ].
+        The phoneme /j/ represents the palatal approximant, as in English
+        <em>yes</em>. The phoneme /w/ represents the voiced labial-velar
+        approximant.
+      </p>
+
+      <h3>2.4. Phonemic Contrasts</h3>
+      <p>
+        Each of the fourteen phonemes is treated as a distinct unit.
+        Vowel quality and consonant identity distinguish lexical forms.
+      </p>
+    </section>
+
+    <section id="phonotactics">
+      <h2>3. Phonotactics</h2>
+      <h3>3.1. Syllable Structure</h3>
+      <p>
+        The basic syllable structure is (C)V(C). A syllable may begin with
+        a consonant and may end with a consonant.
+      </p>
+      <p>
+        The only consonants permitted in syllable-final position are /m/
+        and /n/.
+      </p>
+
+      <h3>3.2. Consonant Clusters</h3>
+      <p>
+        Consonant clusters are not permitted within a syllable.
+        Adjacent consonants across morpheme boundaries are avoided.
+      </p>
+
+      <h3>3.3. Vowels</h3>
+      <p>
+        Levanic has no phonemic vowel length, nasal vowels, or diphthongs.
+        Adjacent vowels belong to separate syllables.
+      </p>
+
+      <h3>3.4. Stress and Tone</h3>
+      <p>
+        Stress is not phonemic. Tone does not distinguish lexical meaning.
+        Consonant length is not phonemic.
+      </p>
+    </section>
+
+    <section id="morphology">
+      <h2>4. Morphology</h2>
+      <p>
+        Levanic is primarily agglutinative. Its grammatical morphemes
+        generally have stable forms and functions.
+      </p>
+      <p>
+        Suffixes are attached directly to the stem. Prefixes are used
+        primarily for derivational word formation.
+      </p>
+      <p>
+        The order of suffixes is determined by their grammatical function.
+        For nouns, the plural suffix precedes the case suffix.
+      </p>
+    </section>
+
+    <section id="nouns">
+      <h2>5. Nouns</h2>
+
+      <h3>5.1. Number</h3>
+      <p>
+        Nouns distinguish singular and plural. The singular is unmarked.
+        The plural suffix is <code>-i</code>.
+      </p>
+
+      <h3>5.2. Case</h3>
+      <p>Levanic has four grammatical cases.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Case</th><th>Suffix</th><th>Function</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nominative</td><td>—</td><td>Subject</td></tr>
+            <tr><td>Accusative</td><td>-a</td><td>Direct object</td></tr>
+            <tr><td>Genitive</td><td>-u</td><td>Possession and association</td></tr>
+            <tr><td>Dative</td><td>-ia</td><td>Recipient and indirect object</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.3. Order of Nominal Suffixes</h3>
+      <p>
+        The plural suffix comes before the case suffix.
+        The general order is:
+      </p>
+      <div class="example">
+        <p><strong>Stem + Number + Case</strong></p>
+      </div>
+
+      <h3>5.4. Gender and Articles</h3>
+      <p>
+        Nouns have no grammatical gender. There are no definite or
+        indefinite articles.
+      </p>
+    </section>
+
+    <section id="pronouns">
+      <h2>6. Pronouns</h2>
+      <p>Personal pronouns distinguish person and number.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Person</th><th>Singular</th><th>Plural</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>First person</td><td>mi</td><td>mu</td></tr>
+            <tr><td>Second person</td><td>ti</td><td>tu</td></tr>
+            <tr><td>Third person</td><td>ni</td><td>nu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Pronouns follow the same case system as nouns. They do not
+        distinguish gender.
+      </p>
+    </section>
+
+    <section id="adjectives">
+      <h2>7. Adjectives and Adverbs</h2>
+
+      <h3>7.1. Adjectives</h3>
+      <p>
+        Adjectives precede the nouns they modify. They do not agree with
+        nouns in number or case.
+      </p>
+
+      <h3>7.2. Adverbs</h3>
+      <p>
+        Adverbs precede the words or phrases they modify. They may modify
+        verbs, adjectives, or other adverbs.
+      </p>
+
+      <h3>7.3. Multiple Modifiers</h3>
+      <p>
+        When several modifiers occur together, they precede the head
+        element. Their order is determined by their semantic relationship.
+      </p>
+    </section>
+
+    <section id="numerals">
+      <h2>8. Numerals</h2>
+      <p>
+        Numerals form an independent lexical class. Cardinal numerals
+        precede the nouns they quantify.
+      </p>
+      <p>
+        Numerals do not change according to the case or number of the
+        nouns they modify.
+      </p>
+      <p>
+        Numerals may also function independently as nominal expressions.
+      </p>
+    </section>
+
+    <section id="verbs">
+      <h2>9. Verbs</h2>
+
+      <h3>9.1. General Structure</h3>
+      <p>
+        Verbs do not agree with their subjects in person or number.
+        The subject is identified through word order and, where necessary,
+        case marking.
+      </p>
+
+      <h3>9.2. Tense</h3>
+      <p>
+        Tense is expressed through independent particles preceding the
+        verb phrase.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tense</th><th>Marker</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Non-past</td><td>Unmarked</td></tr>
+            <tr><td>Past</td><td>ma</td></tr>
+            <tr><td>Future</td><td>na</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>9.3. Aspect</h3>
+      <p>Aspect is expressed through suffixes attached to the verb stem.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Aspect</th><th>Suffix</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Perfective</td><td>-i</td></tr>
+            <tr><td>Progressive</td><td>-u</td></tr>
+            <tr><td>Habitual</td><td>-a</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>9.4. Imperative</h3>
+      <p>
+        The imperative is formed by adding <code>-ka</code> to the
+        verb stem.
+      </p>
+
+      <h3>9.5. Conditional</h3>
+      <p>
+        Conditional clauses are marked with the suffix <code>-sa</code>
+        at the end of the subordinate clause.
+      </p>
+
+      <h3>9.6. Verb Structure</h3>
+      <p>The general order of verbal elements is:</p>
+      <div class="example">
+        <p><strong>Tense particle + Negation particle + Verb stem + Aspect suffix + Mood suffix</strong></p>
+      </div>
+    </section>
+
+    <section id="adpositions">
+      <h2>10. Adpositions</h2>
+      <p>
+        Levanic uses postpositions rather than prepositions.
+        Postpositions follow the noun phrase they govern.
+      </p>
+      <p>
+        The noun phrase generally carries the case required by its
+        grammatical function.
+      </p>
+    </section>
+
+    <section id="sentences">
+      <h2>11. Sentence Structure</h2>
+
+      <h3>11.1. Basic Word Order</h3>
+      <p>
+        The basic constituent order is subject–object–verb (SOV).
+      </p>
+
+      <h3>11.2. Modifiers</h3>
+      <p>
+        Adjectives, numerals, and demonstratives precede the nouns they
+        modify. Genitive phrases precede the nouns they qualify.
+      </p>
+
+      <h3>11.3. Subordinate Clauses</h3>
+      <p>
+        Subordinate clauses normally precede the main clause.
+      </p>
+
+      <h3>11.4. Predicate Structure</h3>
+      <p>
+        Verbal predicates occur at the end of the clause.
+        Nominal and adjectival predicates use a copular construction.
+      </p>
+    </section>
+
+    <section id="questions">
+      <h2>12. Questions and Negation</h2>
+
+      <h3>12.1. Yes–No Questions</h3>
+      <p>
+        Yes–no questions are formed by placing the question particle
+        <code>ta</code> at the end of the sentence.
+      </p>
+
+      <h3>12.2. Content Questions</h3>
+      <p>
+        Interrogative words occupy the same syntactic positions as the
+        expressions they replace.
+      </p>
+
+      <h3>12.3. Negation</h3>
+      <p>
+        Negation is expressed by the independent particle
+        <code>ha</code>, placed immediately before the verb.
+      </p>
+    </section>
+
+    <section id="demonstratives">
+      <h2>13. Demonstratives</h2>
+      <p>
+        Levanic distinguishes proximal and distal demonstratives.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Meaning</th><th>Form</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Proximal</td><td>i</td></tr>
+            <tr><td>Distal</td><td>u</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Demonstratives precede the nouns they determine. They may also
+        function independently as pronouns.
+      </p>
+    </section>
+
+    <section id="comparison">
+      <h2>14. Comparison</h2>
+
+      <h3>14.1. Comparative</h3>
+      <p>
+        The comparative is formed with the particle <code>pa</code>
+        before the adjective.
+      </p>
+      <p>
+        The standard of comparison is marked by the postposition
+        <code>sa</code>.
+      </p>
+
+      <h3>14.2. Superlative</h3>
+      <p>
+        The superlative is formed with the particle <code>wa</code>
+        before the adjective.
+      </p>
+    </section>
+
+    <section id="coordination">
+      <h2>15. Coordination and Subordination</h2>
+
+      <h3>15.1. Coordination</h3>
+      <p>Levanic has three basic coordinating particles.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Form</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>wa</td><td>And</td></tr>
+            <tr><td>pa</td><td>Or</td></tr>
+            <tr><td>ja</td><td>But</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>15.2. Subordination</h3>
+      <p>
+        Subordinate clauses precede the main clause. Conditional clauses
+        are marked by <code>-sa</code>.
+      </p>
+
+      <h3>15.3. Homophonous Forms</h3>
+      <p>
+        Some grammatical forms share the same phonological shape.
+        Their functions are distinguished by their syntactic positions
+        and grammatical environments.
+      </p>
+    </section>
+
+    <section id="relative">
+      <h2>16. Relative Clauses</h2>
+      <p>
+        Relative clauses precede the nouns they modify.
+      </p>
+      <p>
+        The head noun follows the relative clause. Relative clauses
+        therefore follow the general modifier-before-head principle
+        of Levanic syntax.
+      </p>
+    </section>
+
+    <section id="possession">
+      <h2>17. Possession and Existence</h2>
+
+      <h3>17.1. Possession</h3>
+      <p>
+        Possession is expressed through a genitive construction.
+        The possessor precedes the possessed noun and takes the
+        genitive case.
+      </p>
+
+      <h3>17.2. Existence</h3>
+      <p>
+        Existential statements use a distinct existential verb.
+        This construction is separate from ordinary verbal predicates.
+      </p>
+
+      <h3>17.3. Copular Predicates</h3>
+      <p>
+        Nominal and adjectival predicates use a copular construction.
+        The copula is distinct from the existential verb.
+      </p>
+    </section>
+
+    <section id="wordformation">
+      <h2>18. Word Formation</h2>
+      <p>
+        Derivation is primarily achieved through prefixes.
+      </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Prefix</th>
+            <th>Base</th>
+            <th>Result</th>
+            <th>Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>pa-</td>
+            <td>Noun</td>
+            <td>Adjective</td>
+            <td>Forms an adjective from a noun</td>
+          </tr>
+          <tr>
+            <td>wa-</td>
+            <td>Noun</td>
+            <td>Verb</td>
+            <td>Forms a verb from a noun</td>
+          </tr>
+          <tr>
+            <td>ma-</td>
+            <td>Verb</td>
+            <td>Noun</td>
+            <td>Forms a noun from a verb</td>
+          </tr>
+          <tr>
+            <td>ja-</td>
+            <td>Adjective</td>
+            <td>Adverb</td>
+            <td>Forms an adverb from an adjective</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>18.1. Compounding</h3>
+    <p>
+      Compound words are formed by combining lexical stems.
+      The head element occurs last.
+    </p>
+
+    <h3>18.2. Derivational Structure</h3>
+    <p>
+      Derivational prefixes attach directly to the beginning of
+      their base. Their grammatical function is determined by
+      the resulting word class.
+    </p>
+  </section>
+
+  <section id="reduplication">
+    <h2>19. Reduplication</h2>
+    <p>
+      Reduplication is used to express repetition or emphasis.
+      It is formed by repeating the initial syllable of a word.
+    </p>
+    <p>
+      When the initial syllable ends in a consonant, the repeated
+      portion is limited to the initial syllable itself.
+    </p>
+  </section>
+
+  <section id="orthography">
+    <h2>20. Orthography</h2>
+    <p>
+      Levanic has its own writing system. The writing system is
+      represented digitally by a dedicated typeface.
+    </p>
+
+    <h3>20.1. Typeface</h3>
+    <p>
+      The typeface is loaded from <code>font.otf</code>, located
+      in the same directory as this document.
+    </p>
+
+    <h3>20.2. Script Display</h3>
+    <p class="levanic-script">
+      Levanic script sample
+    </p>
+    <p class="note">
+      The sample above is a display area for text written in the
+      Levanic script. Replace it with actual Levanic text.
+    </p>
+
+    <h3>20.3. Transliteration</h3>
+    <p>
+      Latin transliteration may be used when the native script
+      is unavailable. The transliteration represents the
+      phonological structure of the language.
+    </p>
+  </section>
+</main>
+</div>
+
+<footer>
+  <p>Levanic — The Language of the Levan People</p>
+</footer>
+
+</body>
+</html>
