@@ -78,6 +78,8 @@ def generate_html(entries):
 
     <meta name="description" content="Dictionary">
 
+    <link rel="icon" type="image/png" href="../favicon.png">
+
     <title>Dictionary</title>
 
     <style>
