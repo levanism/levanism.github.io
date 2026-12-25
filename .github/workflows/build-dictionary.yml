@@ -6,6 +6,7 @@ on:
     paths:
       - "lang/dictionary.txt"
       - "scripts/build_dictionary.py"
+      - "scripts/set_favicon.py"
       - ".github/workflows/build-dictionary.yml"
   workflow_dispatch:
 
@@ -28,12 +29,15 @@ jobs:
       - name: Generate dictionary HTML
         run: python scripts/build_dictionary.py
 
+      - name: Set favicon on all HTML pages
+        run: python scripts/set_favicon.py
+
       - name: Commit generated HTML
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add lang/dictionary/index.html
+          git add -A
 
           if git diff --cached --quiet; then
             echo "No changes detected."
