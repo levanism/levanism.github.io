@@ -201,10 +201,10 @@ def sort_dictionary_file():
     original = SOURCE.read_text(encoding="utf-8-sig")
     lines = original.splitlines()
     lines.sort(key=lambda line: line.strip().split(maxsplit=2)[1].casefold())
-    sorted_content = "\\n".join(lines)
+    sorted_content = "\n".join(lines)
 
-    if original.endswith("\\n"):
-        sorted_content += "\\n"
+    if original.endswith("\n"):
+        sorted_content += "\n"
 
     SOURCE.write_text(sorted_content, encoding="utf-8")
 
