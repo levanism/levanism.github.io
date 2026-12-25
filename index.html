@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Book of Levan, the sacred scripture of Levanism.">
+  <meta name="theme-color" content="#171a20">
+  <title>The Book of Levan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#292820;--muted:#777264;--paper:#f8f5ed;--gold:#a58a53;--line:#ded7c8}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:30px}
+    body{margin:0;background:#e9e5dc;color:var(--ink);font-family:"Libre Baskerville",Georgia,serif;line-height:1.95}
+    .cover{min-height:390px;padding:90px 24px 75px;background:#171a20;color:#f8f5ed;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .ornament{color:#c2a66b;font-family:"Cormorant Garamond",serif;font-size:27px;letter-spacing:12px;margin-bottom:28px}
+    .cover h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(48px,9vw,82px);font-weight:500;letter-spacing:5px;line-height:1.1}
+    .subtitle{margin-top:22px;color:#c8c0ae;font-family:"Cormorant Garamond",serif;font-size:21px;letter-spacing:3px}
+    .rule{width:100px;height:1px;background:var(--gold);margin-top:35px}
+    .layout{width:min(1120px,100%);margin:0 auto;padding:55px 30px 100px;display:grid;grid-template-columns:220px minmax(0,720px);gap:65px;justify-content:center;align-items:start}
+    nav{position:sticky;top:25px;max-height:calc(100vh - 50px);overflow-y:auto;padding-right:15px;font-family:"Cormorant Garamond",serif}
+    nav h2{font-family:"Libre Baskerville",serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+    nav a{display:block;padding:5px 0;color:#625e53;text-decoration:none;font-size:16px;line-height:1.45}
+    nav a:hover{color:#8c713e;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+    main{min-width:0;padding:55px 65px;background:var(--paper);border:1px solid #e2dccf;box-shadow:0 12px 45px #0000000a}
+    .preface{text-align:center;margin-bottom:65px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+    .preface p{color:var(--muted);font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic;text-indent:0;text-align:center}
+    section{margin:0 0 65px;scroll-margin-top:30px}
+    section h2{margin:0 0 28px;padding-bottom:13px;border-bottom:1px solid var(--line);color:#806b42;font-family:"Cormorant Garamond",serif;font-size:31px;font-weight:600;line-height:1.3;text-align:center}
+    section h2 .number{display:block;margin-bottom:7px;color:var(--muted);font-family:"Libre Baskerville",serif;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+    section p{margin:0 0 20px;font-size:14px;text-align:justify;text-indent:1.5em}
+    .verse{margin:30px 15px;padding:5px 22px;border-left:2px solid var(--gold);color:#625b4b;font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic;line-height:1.65}
+    .closing{margin-top:75px;padding-top:35px;border-top:1px solid var(--line);text-align:center;font-family:"Cormorant Garamond",serif;font-size:23px;font-style:italic;color:#806b42}
+    footer{padding:35px 20px;background:#171a20;color:#aaa394;text-align:center;font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:2px}
+    @media(max-width:800px){.layout{display:block;padding:25px 12px 60px}nav{position:static;max-height:none;margin:0 10px 30px;padding:20px;background:var(--paper);border:1px solid var(--line)}nav div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 15px}main{padding:40px 24px}section p{font-size:13px}.cover{min-height:320px}}
+    @media print{body{background:white}.cover{min-height:250px}.layout{display:block;padding:0}nav{display:none}main{border:0;box-shadow:none;padding:35px}section{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<header class="cover">
+  <div class="ornament">✦　✧　✦</div>
+  <h1>The Book of Levan</h1>
+  <div class="subtitle">The Sacred Scripture of Levanism</div>
+  <div class="rule"></div>
+</header>
+<div class="layout">
+  <nav aria-label="Contents">
+    <h2>Contents</h2>
+    <div>
+      <a href="#chapter-1">I. The Beginning</a>
+      <a href="#chapter-2">II. The Creation of Man</a>
+      <a href="#chapter-3">III. Good and Evil</a>
+      <a href="#chapter-4">IV. Wetenium and Eltenium</a>
+      <a href="#chapter-5">V. Prayer</a>
+      <a href="#chapter-6">VI. The Sanctity of Life</a>
+      <a href="#chapter-7">VII. Stillness</a>
+      <a href="#chapter-8">VIII. The Journey of the Soul</a>
+      <a href="#chapter-9">IX. The Ordinances of Food</a>
+      <a href="#chapter-10">X. Worship and Holy Days</a>
+      <a href="#chapter-11">XI. The Sending Forth of the Dead</a>
+      <a href="#chapter-12">XII. Peace Among Men</a>
+      <a href="#chapter-13">XIII. The Teaching of Faith</a>
+      <a href="#chapter-14">XIV. The Chains of Light</a>
+      <a href="#chapter-15">XV. Marriage and the Household</a>
+      <a href="#chapter-16">XVI. The Promise of Levan</a>
+      <a href="#chapter-17">XVII. Mercy and Salvation</a>
+      <a href="#chapter-18">XVIII. Truth and the Way of Man</a>
+    </div>
+  </nav>
+  <main>
+    <div class="preface">
+      <p>In the name of Isar, the Creator of all things.</p>
+      <p>These are the words concerning the beginning of the world, the lives of men, and the promise of Levan.</p>
+    </div>
+
+    <section id="chapter-1">
+      <h2><span class="number">Chapter I</span>The Beginning</h2>
+      <p>In the beginning, there was naught.</p>
+      <p>There was neither heaven nor earth, neither light nor darkness; even time had not yet begun to pass. Only the endless void remained.</p>
+      <p>And Isar appeared in the midst of the void.</p>
+      <p>Isar stretched forth His hand and brought forth light. The light spread throughout the emptiness, and space was filled. Isar set the light apart for the day, and the absence of light for the night.</p>
+      <p>He placed the stars in the heavens, fashioned the earth, and caused the waters to flow. He raised the mountains, and the green things sprang forth from the soil. Living creatures came forth from the waters, and birds took wing beneath the heavens.</p>
+      <p>Thus was the world made where before there had been nothing, and all things were given their place.</p>
+      <p>Yet the earth was not yet the dwelling place of man. Isar prepared the land, that life might endure upon it, and turned His hand unto the creation that was to follow.</p>
+    </section>
+
+    <section id="chapter-2">
+      <h2><span class="number">Chapter II</span>The Creation of Man</h2>
+      <p>And Isar created mankind.</p>
+      <p>He bestowed upon man the power to think, to speak, to learn, and to care for his fellow. Man was given a will of his own, that he might know the world and dwell therein with others.</p>
+      <p>For man was not made to live alone. He was made to aid his neighbour, to share his wisdom, and to bear together both joy and sorrow.</p>
+      <p>And men received the gifts of the earth. They ate and laboured, rested and raised their children, and their generations increased.</p>
+      <p>But the power to think was also the power to choose; and man might choose that which was good, or that which was evil.</p>
+    </section>
+
+    <section id="chapter-3">
+      <h2><span class="number">Chapter III</span>Good and Evil</h2>
+      <p>As men multiplied upon the earth, good deeds and evil deeds came forth among them.</p>
+      <p>Some gave bread unto the hungry, while others deceived their neighbours for their own gain. Some lifted up the fallen, while others brought suffering upon the innocent.</p>
+      <p>For evil dwelleth not in the heart of man alone; it is also a property of the world which Isar hath created. And man must live in that world, facing both good and evil.</p>
+      <p>Therefore let every man examine his own heart, lest he be ruled by evil thoughts.</p>
+      <p>Neither shall a man surrender his judgement of good and evil unto another. Though a command be given unto him, if the deed be evil, let him not do it.</p>
+      <p>For conscience was given unto man. Let him preserve it, judge with wisdom, and choose the righteous path.</p>
+    </section>
+
+    <section id="chapter-4">
+      <h2><span class="number">Chapter IV</span>Wetenium and Eltenium</h2>
+      <p>There lived in ancient days a man named Wetenium, and his son was called Eltenium.</p>
+      <p>And upon a certain night Wetenium dreamed a dream. In his dream he heard the voice of the Lord, commanding him to offer his son Eltenium as a sacrifice.</p>
+      <p>When Wetenium awoke, his heart was troubled, and he pondered the command.</p>
+      <p>Should he obey the Lord, or should he preserve the life of his child?</p>
+      <p>He considered the matter many times. Yet he knew that to take the life of his son was an evil deed. And he reasoned that no command could make evil become good. Therefore he refused to obey.</p>
+      <p>Then there appeared an angel unto Wetenium, who said unto him:</p>
+      <div class="verse">Thou hast not forsaken thy conscience, and thou hast discerned good from evil. Thy judgement is righteous.</div>
+      <p>And the angel revealed unto him that the Lord had known his heart from the beginning, and had tested whether he would preserve his conscience.</p>
+      <p>Thus Wetenium kept his son alive and remained steadfast in his judgement.</p>
+      <p>And from this account men learned that a command, even when spoken in the name of God, must be judged by conscience. For faith requireth not that a man cast away the power to discern good from evil.</p>
+    </section>
+
+    <section id="chapter-5">
+      <h2><span class="number">Chapter V</span>Prayer</h2>
+      <p>And men began to offer prayers unto Isar in the course of their daily lives.</p>
+      <p>In the morning they gave thanks for the day bestowed upon them; and in the evening they considered the deeds which they had wrought.</p>
+      <p>Prayer consisteth not in words alone. To aid the needy, to comfort the afflicted, and to show kindness unto one's neighbour are likewise acts of faith.</p>
+      <p>For if a man behold the suffering of his neighbour and do nothing, yet utter many prayers, his words remain within his own heart alone.</p>
+      <p>Therefore let a man pray, and let him also act.</p>
+      <p>The missionary shall teach the people to pray, proclaim the teachings of Isar, and guide the faithful in their way. And the missionary himself shall continue to learn and examine his own deeds.</p>
+    </section>
+
+    <section id="chapter-6">
+      <h2><span class="number">Chapter VI</span>The Sanctity of Life</h2>
+      <p>And men received the bounty of the earth, and lived by the creatures and plants thereof.</p>
+      <p>Yet let no man regard life as a thing of no worth.</p>
+      <p>Let no man take the life of a creature without cause, nor treat the living carelessly for the sake of pleasure or gain.</p>
+      <p>When a man taketh the life of an animal for food, let him honour that life and remember gratitude.</p>
+      <p>The life of man is especially precious. Therefore let men protect one another, take no delight in the suffering of others, and strive to dwell in peace.</p>
+    </section>
+
+    <section id="chapter-7">
+      <h2><span class="number">Chapter VII</span>Stillness</h2>
+      <p>As the labours of men increased, some among them forgot the time wherein the heart might be still.</p>
+      <p>Therefore let a man withdraw himself into silence from time to time, and behold his own heart.</p>
+      <p>Let him consider his deeds, his thoughts, his desires, and the errors he hath committed. This is meditation.</p>
+      <p>Meditation may bring order unto the heart; yet it is left unto the will of each man, and none shall compel another to undertake it.</p>
+    </section>
+
+    <section id="chapter-8">
+      <h2><span class="number">Chapter VIII</span>The Journey of the Soul</h2>
+      <p>The life of man hath an end; yet when the body perisheth, the soul passeth not away.</p>
+      <p>After death, the soul departeth unto Heaven or unto Hell.</p>
+      <p>Heaven is high above, and Hell lieth deep beneath the earth. And between them there is a straight and hollow passage, whereby the two realms are joined.</p>
+      <p>The righteous soul remaineth in Heaven, and the wicked soul remaineth in Hell.</p>
+      <p>Let the souls of Hell trespass not into Heaven through that passage. For the boundary between the two realms shall be kept.</p>
+      <p>Afterward the soul returneth unto this world and receiveth life anew. This is reincarnation.</p>
+      <p>Thus the soul passeth through many lives, returning unto the world again and again. Therefore let every man cherish the life he hath received, and strive to make it good.</p>
+    </section>
+
+    <section id="chapter-9">
+      <h2><span class="number">Chapter IX</span>The Ordinances of Food</h2>
+      <p>Men eat each day and are sustained by the bounty of the earth.</p>
+      <p>According to the teachings of Isar, let food be kept pure, and let a man be mindful of that which he eateth.</p>
+      <p>When meat is prepared, it shall be washed with clean water and drained of blood. The water used for this purpose shall be blessed with prayer.</p>
+      <p>And mushrooms which grow upon corpses in places where the light doth not reach shall not be eaten.</p>
+      <p>He that drinketh wine or other intoxicating drink shall drink no more than three cups in one day. Let no man be ruled by his appetite, nor exceed the measure appointed unto him.</p>
+      <p>For food sustaineth life. Therefore let men observe the ordinances, and give thanks for their daily bread.</p>
+    </section>
+
+    <section id="chapter-10">
+      <h2><span class="number">Chapter X</span>Worship and Holy Days</h2>
+      <p>And the people continued in prayer, gathering together in places of worship.</p>
+      <p>At the morning and evening prayers, let the faithful turn towards the land of Levan and offer their supplications unto Isar. Let them refrain from speech that disturbeth the worship, and let them wear the black hat with its broad brim.</p>
+      <p>And there are appointed days of great holiness throughout the year.</p>
+      <p>Upon the Great Holy Days, all labour shall cease, and the people shall devote themselves unto the study of the sacred writings and unto prayer. They shall set aside their daily works and examine their deeds and their faith.</p>
+      <p>At the morning and evening prayers of these days, four candles shall be kindled. These four candles represent the first four human beings created by Isar. They also bear witness unto the blessing of even numbers.</p>
+      <p>Let every faithful man confess unto Isar the sins he hath committed during the year. The confession shall be divided among five days; and in a leap year, among six days.</p>
+      <p>Upon the evening of the final Great Holy Day of the year, let the people pray for peace and tranquillity in the year that is to come.</p>
+      <p>Thus shall they remember the year that hath passed, and prepare their hearts for the year that lieth before them.</p>
+    </section>
+
+    <section id="chapter-11">
+      <h2><span class="number">Chapter XI</span>The Sending Forth of the Dead</h2>
+      <p>And death came unto the houses of men.</p>
+      <p>The people mourned for the departed, remembering the days they had shared with them. Yet death was not the utter end of their being, for the soul departed unto Heaven or Hell, and in time should return unto the world.</p>
+      <p>The funeral shall be held within two days after death. The missionary shall offer prayers for the departed and comfort those who remain.</p>
+      <p>The body shall be cremated, and the ashes shall be buried in the earth. Thereafter shall clean water, blessed with prayer, be poured upon the soil.</p>
+      <p>There is no need to raise a gravestone.</p>
+      <p>For man is within the circle of reincarnation, and ere long shall return unto this world again. Therefore is there no need to raise a stone above his resting place.</p>
+      <p>Yet the absence of a gravestone shall not mean the forgetting of the dead. Let the people keep the departed in their hearts, and honour the life that was lived.</p>
+    </section>
+
+    <section id="chapter-12">
+      <h2><span class="number">Chapter XII</span>Peace Among Men</h2>
+      <p>Where men dwell together, strife may arise.</p>
+      <p>Some seek to impose their desires upon others; some take what belongeth unto their neighbours; and some deceive with their tongues.</p>
+      <p>Yet let no man walk in such a way.</p>
+      <p>Murder is forbidden. He that taketh the life of another shall lose his standing among the faithful.</p>
+      <p>Theft is forbidden. Let no man take unjustly that which belongeth unto another.</p>
+      <p>Neither shall a man raise strife by violence for the sake of spreading his faith. Faith shall not be spread by force.</p>
+      <p>Let men acknowledge the dignity of one another, uphold justice, and build peace among themselves.</p>
+    </section>
+
+    <section id="chapter-13">
+      <h2><span class="number">Chapter XIII</span>The Teaching of Faith</h2>
+      <p>He that hath learned the teachings of Isar may proclaim them unto others.</p>
+      <p>Yet faith shall not be forced upon any man. Let each person choose his faith of his own will.</p>
+      <p>The missionary shall teach the doctrine faithfully and guide those who desire to enter the faith. He shall neither distort the teachings for his own gain nor compel men through fear.</p>
+      <p>Children may learn the faith within their households. Yet faith must be kept by the will of each person. After the appointed period, a believer may choose of his own accord whether he shall remain among the faithful.</p>
+    </section>
+
+    <section id="chapter-14">
+      <h2><span class="number">Chapter XIV</span>The Chains of Light</h2>
+      <p>When a person entereth among the faithful, the missionary shall perform the Rite of the Chains of Light.</p>
+      <p>This rite is the sign of the covenant between the Lord and the believer.</p>
+      <p>In the first stage, the one who entereth the faith turneth his attention unto both arms, discerning their weight, their lightness, and the sensations that arise within them. This stage discerneth whether the soul is one in which a miracle may readily appear.</p>
+      <p>In the second stage, the hands are joined, signifying that the Chains of Light bind the believer unto the Lord. The chains represent the bond that cannot be seen with the eyes.</p>
+      <p>In the third stage, the former name is lost and then remembered anew. This signifieth the passing from the former self unto a new course as one of the faithful.</p>
+      <p>When the rite is ended, the Chains of Light remain as a sacred bond, though they be invisible unto the eyes.</p>
+      <p>Yet if the expected sensation appeareth not, this shall not be taken as a sign of deficient faith. If the second stage cannot be performed, prayer may be offered in its stead.</p>
+      <p>For the Chains of Light are not made to enslave a man, but to signify the covenant between the Lord and the believer.</p>
+    </section>
+
+    <section id="chapter-15">
+      <h2><span class="number">Chapter XV</span>Marriage and the Household</h2>
+      <p>And men and women loved one another, and desired to dwell together, and thus marriage was established among them.</p>
+      <p>Marriage is a covenant made by one man and one woman of their mutual will. Husband and wife shall honour one another, aid one another, and vow to walk together throughout their lives.</p>
+      <p>For marriage is a bond appointed for the whole of life, and it shall not be dissolved.</p>
+      <p>When one of the spouses departeth from this world, the covenant is ended. The one who remaineth may thereafter enter into marriage anew.</p>
+      <p>The household is a place wherein men and women support one another, nurture life, and learn the righteous way. Therefore let husband and wife honour one another and cherish their household.</p>
+    </section>
+
+    <section id="chapter-16">
+      <h2><span class="number">Chapter XVI</span>The Promise of Levan</h2>
+      <p>And Isar made known unto mankind the promised land called Levan.</p>
+      <p>Levan is a land of peace and rest. There shall be no violence, neither theft nor deceit, and the people shall dwell together without bringing harm upon one another.</p>
+      <p>And men desired that land, hoping that one day they might attain unto it.</p>
+      <p>Yet the hope of Levan shall not cause a man to forsake his duties in the world wherein he now dwelleth.</p>
+      <p>Let every man build peace in the place where he liveth, aid the needy, and multiply righteous deeds.</p>
+      <p>He that believeth in the promise of Levan shall seek peace even in this present world.</p>
+    </section>
+
+    <section id="chapter-17">
+      <h2><span class="number">Chapter XVII</span>Mercy and Salvation</h2>
+      <p>Man is liable to err. Sometimes he knoweth the good path, yet chooseth that which is evil.</p>
+      <p>Yet he that hath erred is not thereby made forever incapable of amendment.</p>
+      <p>He that acknowledgeth his fault, repenteth, and seeketh to return unto the righteous path shall not be cast aside without mercy.</p>
+      <p>Let men show compassion unto one another, aid those who suffer, and extend their hands unto those who seek deliverance.</p>
+      <p>And he that desireth salvation shall not forget the suffering of his neighbour.</p>
+      <p>For mercy consisteth not in words alone, but shall be made manifest through deeds.</p>
+    </section>
+
+    <section id="chapter-18">
+      <h2><span class="number">Chapter XVIII</span>Truth and the Way of Man</h2>
+      <p>Let man seek to know the world, and pursue the truth.</p>
+      <p>Let him not fear to question, nor neglect to learn; and let him examine his own thoughts.</p>
+      <p>When he discovereth his error, let him not be ashamed to amend it. For he that seeketh knowledge must first acknowledge that which he knoweth not.</p>
+      <p>The wisdom of mankind is not completed in a single generation. That which one man hath learned shall be passed unto the next, and the next shall add to the knowledge that came before. Thus shall wisdom endure through the generations.</p>
+      <p>Man was created by Isar and was given the power to think. Let him not cast away this gift. Let him discern good from evil, honour life, seek peace, and pursue the truth.</p>
+      <p>In the beginning there was naught. Isar created the world and bestowed life upon mankind.</p>
+      <p>Man is born into this world; he learneth, he erreth, he amendeth his ways, and he liveth among his fellows.</p>
+      <p>Therefore cherish thine own life, honour the lives of others, preserve thy conscience, and walk in the righteous way.</p>
+    </section>
+
+    <div class="closing">May peace and tranquillity be upon the world,<br>in the name of Isar.</div>
+  </main>
+</div>
+<footer>THE BOOK OF LEVAN · THE SACRED SCRIPTURE OF LEVANISM</footer>
+</body>
+</html>
