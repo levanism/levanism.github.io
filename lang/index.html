@@ -1,328 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A grammatical description of Levanic, the language of the Levan people.">
+  <meta name="description" content="A comprehensive grammatical description of Levanic, the language of the people of Levan and the Proto-World language.">
+  <meta name="theme-color" content="#10243b">
   <title>The Grammar of Levanic</title>
   <style>
     @font-face {
-      font-family: "Levanic Script";
-      src: url("./font.otf") format("opentype");
+      font-family: "Levanic";
+      src: url("font.otf") format("opentype");
       font-display: swap;
     }
 
     :root {
-      --navy: #172536;
-      --navy-light: #24384d;
+      --navy: #10243b;
+      --navy-light: #1b3552;
       --gold: #b69a61;
-      --paper: #f7f5ef;
-      --white: #ffffff;
-      --ink: #252a30;
-      --muted: #68717b;
-      --line: #dedbd2;
+      --gold-light: #d3bd8d;
+      --text: #263442;
+      --muted: #647383;
+      --background: #f5f6f7;
+      --surface: #ffffff;
+      --border: #dce2e7;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 30px;
-    }
-
     body {
       margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.75;
+      background: var(--background);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.8;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .hero {
+    header {
       background: var(--navy);
-      color: var(--white);
-      padding: 76px 24px 68px;
+      color: #fff;
+      padding: 4rem 1.5rem 3.5rem;
+      text-align: center;
       border-bottom: 4px solid var(--gold);
     }
 
-    .hero-inner {
-      max-width: 1080px;
-      margin: auto;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: bold;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    h1, h2, h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: normal;
-    }
-
-    h1 {
-      margin: 14px 0;
-      font-size: clamp(2.8rem, 7vw, 5rem);
-      letter-spacing: 0.02em;
-      line-height: 1.1;
-    }
-
-    .subtitle {
-      color: #d9dfe5;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.2rem;
-      max-width: 650px;
-    }
-
-    .hero-note {
-      margin-top: 32px;
-      padding-left: 18px;
-      border-left: 2px solid var(--gold);
-      color: #e5e7e9;
-      max-width: 720px;
-    }
-
-    .layout {
-      max-width: 1180px;
-      margin: 48px auto;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 245px minmax(0, 1fr);
-      gap: 52px;
-      align-items: start;
-    }
-
-    nav {
-      position: sticky;
-      top: 24px;
-      max-height: calc(100vh - 48px);
-      overflow-y: auto;
-      padding: 22px 18px;
-      background: var(--white);
-      border: 1px solid var(--line);
-    }
-
-    nav h2 {
-      margin: 0 0 14px;
-      color: var(--navy);
-      font-size: 1.1rem;
-    }
-
-    nav ol {
+    header h1 {
       margin: 0;
-      padding-left: 22px;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
     }
 
-    nav li {
-      margin: 5px 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    nav a:hover {
-      color: #987a40;
+    header p {
+      margin: 1rem 0 0;
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
     }
 
     main {
-      min-width: 0;
+      width: min(900px, calc(100% - 2rem));
+      margin: 2.5rem auto 5rem;
+    }
+
+    .intro {
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 2rem;
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+    }
+
+    nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    nav h2 {
+      margin-top: 0;
+      color: var(--navy);
+      font-size: 1.25rem;
+    }
+
+    nav ol {
+      columns: 2;
+      column-gap: 2.5rem;
+      padding-left: 1.5rem;
+    }
+
+    nav li {
+      break-inside: avoid;
+      margin: 0.25rem 0;
+    }
+
+    a {
+      color: var(--navy-light);
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: #8b713f;
     }
 
     section {
-      margin-bottom: 58px;
-      scroll-margin-top: 28px;
+      background: var(--surface);
+      padding: 2rem 2.2rem;
+      margin: 0 0 2rem;
+      border: 1px solid var(--border);
     }
 
-    section > h2 {
-      margin: 0 0 22px;
-      padding-bottom: 12px;
+    h2 {
       color: var(--navy);
+      font-size: 1.7rem;
+      font-weight: 500;
+      padding-bottom: 0.65rem;
       border-bottom: 2px solid var(--gold);
-      font-size: 2rem;
+      margin-top: 0;
     }
 
     h3 {
-      margin: 30px 0 10px;
       color: var(--navy-light);
-      font-size: 1.35rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 2rem;
     }
 
     p {
-      margin: 12px 0;
-    }
-
-    .lead {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.16rem;
-    }
-
-    .statement {
-      margin: 24px 0;
-      padding: 22px 25px;
-      background: #eeece5;
-      border-left: 4px solid var(--gold);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.15rem;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin: 20px 0;
+      margin: 0.8rem 0;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--white);
-      font-size: 0.94rem;
+      margin: 1.2rem 0;
+      font-size: 0.95rem;
     }
 
     th, td {
-      padding: 11px 14px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
       text-align: left;
     }
 
     th {
-      background: var(--navy);
-      color: var(--white);
+      background: #edf1f4;
+      color: var(--navy);
       font-weight: 600;
     }
 
     code {
-      padding: 2px 5px;
-      background: #eeece5;
+      font-family: "Levanic", "Courier New", monospace;
+      background: #f0f2f4;
+      padding: 0.1rem 0.3rem;
       border-radius: 3px;
-      font-family: "Courier New", monospace;
     }
 
     .example {
-      margin: 18px 0;
-      padding: 18px 22px;
-      background: var(--white);
-      border: 1px solid var(--line);
-    }
-
-    .example p {
-      margin: 5px 0;
-    }
-
-    .levanic-script {
-      font-family: "Levanic Script", serif;
-      font-size: 1.5rem;
+      background: #f3f5f7;
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
     }
 
     .note {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.94rem;
     }
 
     footer {
-      padding: 30px 24px;
-      background: var(--navy);
-      color: #d9dfe5;
       text-align: center;
-      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
     }
 
-    @media (max-width: 800px) {
-      .layout {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        margin-top: 28px;
+    @media (max-width: 600px) {
+      header {
+        padding: 3rem 1rem;
+      }
+
+      main {
+        width: min(100% - 1rem, 900px);
+        margin-top: 1rem;
+      }
+
+      section {
+        padding: 1.4rem 1.1rem;
       }
 
       nav {
-        position: static;
-        max-height: none;
+        padding: 1.2rem;
       }
 
-      nav ol {
-        columns: 2;
-      }
-
-      .hero {
-        padding: 58px 24px;
-      }
-    }
-
-    @media (max-width: 480px) {
       nav ol {
         columns: 1;
       }
 
-      section > h2 {
-        font-size: 1.7rem;
+      table {
+        font-size: 0.85rem;
+      }
+
+      th, td {
+        padding: 0.5rem;
       }
     }
   </style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow">Language of the Levan People</div>
-    <h1>Levanic</h1>
-    <p class="subtitle">The Grammar of Levanic</p>
-    <p class="hero-note">
-      Levanic is the language of the Levan people and the Proto-World language.
-      This grammar describes its sounds, structure, and rules of expression.
-    </p>
-  </div>
-</header>
-
-<div class="layout">
-  <nav aria-label="Table of contents">
-    <h2>Contents</h2>
-    <ol>
-      <li><a href="#introduction">Introduction</a></li>
-      <li><a href="#phonology">Phonology</a></li>
-      <li><a href="#phonotactics">Phonotactics</a></li>
-      <li><a href="#morphology">Morphology</a></li>
-      <li><a href="#nouns">Nouns</a></li>
-      <li><a href="#pronouns">Pronouns</a></li>
-      <li><a href="#adjectives">Adjectives and Adverbs</a></li>
-      <li><a href="#numerals">Numerals</a></li>
-      <li><a href="#verbs">Verbs</a></li>
-      <li><a href="#adpositions">Adpositions</a></li>
-      <li><a href="#sentences">Sentence Structure</a></li>
-      <li><a href="#questions">Questions and Negation</a></li>
-      <li><a href="#demonstratives">Demonstratives</a></li>
-      <li><a href="#comparison">Comparison</a></li>
-      <li><a href="#coordination">Coordination</a></li>
-      <li><a href="#relative">Relative Clauses</a></li>
-      <li><a href="#possession">Possession and Existence</a></li>
-      <li><a href="#wordformation">Word Formation</a></li>
-      <li><a href="#reduplication">Reduplication</a></li>
-      <li><a href="#orthography">Orthography</a></li>
-    </ol>
-  </nav>
+  <header>
+    <h1>The Grammar of Levanic</h1>
+    <p>The Language of the People of Levan</p>
+  </header>
 
   <main>
+    <div class="intro">
+      <p>
+        Levanic is the language of the people of Levan and the Proto-World
+        language. This grammar describes its phonological, morphological,
+        and syntactic structures.
+      </p>
+      <p>
+        Levanic is a language of considerable grammatical complexity.
+        Its structure combines agglutinative and inflectional features,
+        preserving numerous irregular forms and historical alternations.
+      </p>
+    </div>
+
+    <nav>
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#phonology">Phonology</a></li>
+        <li><a href="#syllable">Syllable Structure</a></li>
+        <li><a href="#sound-changes">Historical Sound Changes</a></li>
+        <li><a href="#morphology">Morphology</a></li>
+        <li><a href="#nouns">Nouns</a></li>
+        <li><a href="#pronouns">Pronouns</a></li>
+        <li><a href="#adjectives">Adjectives and Adverbs</a></li>
+        <li><a href="#numerals">Numerals</a></li>
+        <li><a href="#verbs">Verbs</a></li>
+        <li><a href="#postpositions">Postpositions</a></li>
+        <li><a href="#sentence-structure">Sentence Structure</a></li>
+        <li><a href="#questions-negation">Questions and Negation</a></li>
+        <li><a href="#demonstratives">Demonstratives</a></li>
+        <li><a href="#comparison">Comparison</a></li>
+        <li><a href="#coordination">Coordination and Subordination</a></li>
+        <li><a href="#relative-clauses">Relative Clauses</a></li>
+        <li><a href="#possession">Possession and Existence</a></li>
+        <li><a href="#word-formation">Word Formation</a></li>
+        <li><a href="#reduplication">Reduplication</a></li>
+        <li><a href="#orthography">Orthography</a></li>
+      </ol>
+    </nav>
+
     <section id="introduction">
       <h2>1. Introduction</h2>
-      <p class="lead">
-        Levanic is the language of the Levan people and the Proto-World language.
+      <p>
+        Levanic is the language of the people of Levan and the Proto-World
+        language.
       </p>
       <p>
-        This grammar presents the phonological, morphological, and syntactic
-        structure of Levanic. It describes the language as a coherent system,
-        establishing the rules by which words are formed and sentences are
-        constructed.
+        This grammar describes the phonological, morphological, and
+        syntactic structures of Levanic. The language is treated as a
+        complex system in which several historical layers of development
+        remain visible in its present form.
       </p>
       <p>
-        Levanic is predominantly agglutinative. Grammatical relationships are
-        expressed through suffixes and independent particles. Its basic
-        sentence order is subject–object–verb.
+        Levanic combines agglutinative structures with predominantly
+        inflectional characteristics. Grammatical relationships are
+        expressed through inflectional endings, stem alternations,
+        particles, and changes in vowel quality. A single ending may
+        express several grammatical categories simultaneously.
+      </p>
+      <p>
+        The basic word order is Subject–Object–Verb (SOV). However,
+        case marking allows considerable flexibility, particularly in
+        literary and emphatic constructions.
+      </p>
+      <p>
+        Levanic has three grammatical genders, three numbers, eight
+        nominal cases, a complex verbal conjugation system, and numerous
+        irregular forms. Its orthography also preserves historical
+        distinctions that are no longer consistently reflected in
+        pronunciation.
+      </p>
+      <p>
+        Modern Levanic is not an entirely regular system. Its
+        irregularities are an integral part of its grammar and reflect
+        the accumulation of historical linguistic changes.
       </p>
     </section>
 
@@ -330,528 +299,1537 @@
       <h2>2. Phonology</h2>
 
       <h3>2.1. Vowels</h3>
-      <p>Levanic has three vowel phonemes.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Front</th><th>Central</th><th>Back</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>/i/</td><td>/a/</td><td>/u/</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>2.2. Consonants</h3>
-      <p>Levanic has eleven consonant phonemes.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Place</th>
-              <th>Stops</th>
-              <th>Nasals</th>
-              <th>Fricatives</th>
-              <th>Approximants</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Bilabial</td><td>/p/</td><td>/m/</td><td></td><td>/w/</td></tr>
-            <tr><td>Alveolar</td><td>/t/</td><td>/n/</td><td>/s/</td><td>/l/, /r/</td></tr>
-            <tr><td>Velar</td><td>/k/</td><td></td><td></td><td></td></tr>
-            <tr><td>Glottal</td><td></td><td></td><td>/h/</td><td></td></tr>
-            <tr><td>Palatal</td><td></td><td></td><td></td><td>/j/</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>2.3. Phonetic Realization</h3>
       <p>
-        The phoneme /r/ is realized as an alveolar tap [ɾ].
-        The phoneme /j/ represents the palatal approximant, as in English
-        <em>yes</em>. The phoneme /w/ represents the voiced labial-velar
-        approximant.
+        Levanic has three basic vowel phonemes. Their realization may
+        vary according to stress, neighboring consonants, and historical
+        phonological developments.
       </p>
-
-      <h3>2.4. Phonemic Contrasts</h3>
-      <p>
-        Each of the fourteen phonemes is treated as a distinct unit.
-        Vowel quality and consonant identity distinguish lexical forms.
-      </p>
-    </section>
-
-    <section id="phonotactics">
-      <h2>3. Phonotactics</h2>
-      <h3>3.1. Syllable Structure</h3>
-      <p>
-        The basic syllable structure is (C)V(C). A syllable may begin with
-        a consonant and may end with a consonant.
-      </p>
-      <p>
-        The only consonants permitted in syllable-final position are /m/
-        and /n/.
-      </p>
-
-      <h3>3.2. Consonant Clusters</h3>
-      <p>
-        Consonant clusters are not permitted within a syllable.
-        Adjacent consonants across morpheme boundaries are avoided.
-      </p>
-
-      <h3>3.3. Vowels</h3>
-      <p>
-        Levanic has no phonemic vowel length, nasal vowels, or diphthongs.
-        Adjacent vowels belong to separate syllables.
-      </p>
-
-      <h3>3.4. Stress and Tone</h3>
-      <p>
-        Stress is not phonemic. Tone does not distinguish lexical meaning.
-        Consonant length is not phonemic.
-      </p>
-    </section>
-
-    <section id="morphology">
-      <h2>4. Morphology</h2>
-      <p>
-        Levanic is primarily agglutinative. Its grammatical morphemes
-        generally have stable forms and functions.
-      </p>
-      <p>
-        Suffixes are attached directly to the stem. Prefixes are used
-        primarily for derivational word formation.
-      </p>
-      <p>
-        The order of suffixes is determined by their grammatical function.
-        For nouns, the plural suffix precedes the case suffix.
-      </p>
-    </section>
-
-    <section id="nouns">
-      <h2>5. Nouns</h2>
-
-      <h3>5.1. Number</h3>
-      <p>
-        Nouns distinguish singular and plural. The singular is unmarked.
-        The plural suffix is <code>-i</code>.
-      </p>
-
-      <h3>5.2. Case</h3>
-      <p>Levanic has four grammatical cases.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Case</th><th>Suffix</th><th>Function</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Nominative</td><td>—</td><td>Subject</td></tr>
-            <tr><td>Accusative</td><td>-a</td><td>Direct object</td></tr>
-            <tr><td>Genitive</td><td>-u</td><td>Possession and association</td></tr>
-            <tr><td>Dative</td><td>-ia</td><td>Recipient and indirect object</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>5.3. Order of Nominal Suffixes</h3>
-      <p>
-        The plural suffix comes before the case suffix.
-        The general order is:
-      </p>
-      <div class="example">
-        <p><strong>Stem + Number + Case</strong></p>
-      </div>
-
-      <h3>5.4. Gender and Articles</h3>
-      <p>
-        Nouns have no grammatical gender. There are no definite or
-        indefinite articles.
-      </p>
-    </section>
-
-    <section id="pronouns">
-      <h2>6. Pronouns</h2>
-      <p>Personal pronouns distinguish person and number.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Person</th><th>Singular</th><th>Plural</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>First person</td><td>mi</td><td>mu</td></tr>
-            <tr><td>Second person</td><td>ti</td><td>tu</td></tr>
-            <tr><td>Third person</td><td>ni</td><td>nu</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        Pronouns follow the same case system as nouns. They do not
-        distinguish gender.
-      </p>
-    </section>
-
-    <section id="adjectives">
-      <h2>7. Adjectives and Adverbs</h2>
-
-      <h3>7.1. Adjectives</h3>
-      <p>
-        Adjectives precede the nouns they modify. They do not agree with
-        nouns in number or case.
-      </p>
-
-      <h3>7.2. Adverbs</h3>
-      <p>
-        Adverbs precede the words or phrases they modify. They may modify
-        verbs, adjectives, or other adverbs.
-      </p>
-
-      <h3>7.3. Multiple Modifiers</h3>
-      <p>
-        When several modifiers occur together, they precede the head
-        element. Their order is determined by their semantic relationship.
-      </p>
-    </section>
-
-    <section id="numerals">
-      <h2>8. Numerals</h2>
-      <p>
-        Numerals form an independent lexical class. Cardinal numerals
-        precede the nouns they quantify.
-      </p>
-      <p>
-        Numerals do not change according to the case or number of the
-        nouns they modify.
-      </p>
-      <p>
-        Numerals may also function independently as nominal expressions.
-      </p>
-    </section>
-
-    <section id="verbs">
-      <h2>9. Verbs</h2>
-
-      <h3>9.1. General Structure</h3>
-      <p>
-        Verbs do not agree with their subjects in person or number.
-        The subject is identified through word order and, where necessary,
-        case marking.
-      </p>
-
-      <h3>9.2. Tense</h3>
-      <p>
-        Tense is expressed through independent particles preceding the
-        verb phrase.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Tense</th><th>Marker</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Non-past</td><td>Unmarked</td></tr>
-            <tr><td>Past</td><td>ma</td></tr>
-            <tr><td>Future</td><td>na</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>9.3. Aspect</h3>
-      <p>Aspect is expressed through suffixes attached to the verb stem.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Aspect</th><th>Suffix</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Perfective</td><td>-i</td></tr>
-            <tr><td>Progressive</td><td>-u</td></tr>
-            <tr><td>Habitual</td><td>-a</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>9.4. Imperative</h3>
-      <p>
-        The imperative is formed by adding <code>-ka</code> to the
-        verb stem.
-      </p>
-
-      <h3>9.5. Conditional</h3>
-      <p>
-        Conditional clauses are marked with the suffix <code>-sa</code>
-        at the end of the subordinate clause.
-      </p>
-
-      <h3>9.6. Verb Structure</h3>
-      <p>The general order of verbal elements is:</p>
-      <div class="example">
-        <p><strong>Tense particle + Negation particle + Verb stem + Aspect suffix + Mood suffix</strong></p>
-      </div>
-    </section>
-
-    <section id="adpositions">
-      <h2>10. Adpositions</h2>
-      <p>
-        Levanic uses postpositions rather than prepositions.
-        Postpositions follow the noun phrase they govern.
-      </p>
-      <p>
-        The noun phrase generally carries the case required by its
-        grammatical function.
-      </p>
-    </section>
-
-    <section id="sentences">
-      <h2>11. Sentence Structure</h2>
-
-      <h3>11.1. Basic Word Order</h3>
-      <p>
-        The basic constituent order is subject–object–verb (SOV).
-      </p>
-
-      <h3>11.2. Modifiers</h3>
-      <p>
-        Adjectives, numerals, and demonstratives precede the nouns they
-        modify. Genitive phrases precede the nouns they qualify.
-      </p>
-
-      <h3>11.3. Subordinate Clauses</h3>
-      <p>
-        Subordinate clauses normally precede the main clause.
-      </p>
-
-      <h3>11.4. Predicate Structure</h3>
-      <p>
-        Verbal predicates occur at the end of the clause.
-        Nominal and adjectival predicates use a copular construction.
-      </p>
-    </section>
-
-    <section id="questions">
-      <h2>12. Questions and Negation</h2>
-
-      <h3>12.1. Yes–No Questions</h3>
-      <p>
-        Yes–no questions are formed by placing the question particle
-        <code>ta</code> at the end of the sentence.
-      </p>
-
-      <h3>12.2. Content Questions</h3>
-      <p>
-        Interrogative words occupy the same syntactic positions as the
-        expressions they replace.
-      </p>
-
-      <h3>12.3. Negation</h3>
-      <p>
-        Negation is expressed by the independent particle
-        <code>ha</code>, placed immediately before the verb.
-      </p>
-    </section>
-
-    <section id="demonstratives">
-      <h2>13. Demonstratives</h2>
-      <p>
-        Levanic distinguishes proximal and distal demonstratives.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Meaning</th><th>Form</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Proximal</td><td>i</td></tr>
-            <tr><td>Distal</td><td>u</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        Demonstratives precede the nouns they determine. They may also
-        function independently as pronouns.
-      </p>
-    </section>
-
-    <section id="comparison">
-      <h2>14. Comparison</h2>
-
-      <h3>14.1. Comparative</h3>
-      <p>
-        The comparative is formed with the particle <code>pa</code>
-        before the adjective.
-      </p>
-      <p>
-        The standard of comparison is marked by the postposition
-        <code>sa</code>.
-      </p>
-
-      <h3>14.2. Superlative</h3>
-      <p>
-        The superlative is formed with the particle <code>wa</code>
-        before the adjective.
-      </p>
-    </section>
-
-    <section id="coordination">
-      <h2>15. Coordination and Subordination</h2>
-
-      <h3>15.1. Coordination</h3>
-      <p>Levanic has three basic coordinating particles.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Form</th><th>Meaning</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>wa</td><td>And</td></tr>
-            <tr><td>pa</td><td>Or</td></tr>
-            <tr><td>ja</td><td>But</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>15.2. Subordination</h3>
-      <p>
-        Subordinate clauses precede the main clause. Conditional clauses
-        are marked by <code>-sa</code>.
-      </p>
-
-      <h3>15.3. Homophonous Forms</h3>
-      <p>
-        Some grammatical forms share the same phonological shape.
-        Their functions are distinguished by their syntactic positions
-        and grammatical environments.
-      </p>
-    </section>
-
-    <section id="relative">
-      <h2>16. Relative Clauses</h2>
-      <p>
-        Relative clauses precede the nouns they modify.
-      </p>
-      <p>
-        The head noun follows the relative clause. Relative clauses
-        therefore follow the general modifier-before-head principle
-        of Levanic syntax.
-      </p>
-    </section>
-
-    <section id="possession">
-      <h2>17. Possession and Existence</h2>
-
-      <h3>17.1. Possession</h3>
-      <p>
-        Possession is expressed through a genitive construction.
-        The possessor precedes the possessed noun and takes the
-        genitive case.
-      </p>
-
-      <h3>17.2. Existence</h3>
-      <p>
-        Existential statements use a distinct existential verb.
-        This construction is separate from ordinary verbal predicates.
-      </p>
-
-      <h3>17.3. Copular Predicates</h3>
-      <p>
-        Nominal and adjectival predicates use a copular construction.
-        The copula is distinct from the existential verb.
-      </p>
-    </section>
-
-    <section id="wordformation">
-      <h2>18. Word Formation</h2>
-      <p>
-        Derivation is primarily achieved through prefixes.
-      </p>
-    <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Prefix</th>
-            <th>Base</th>
-            <th>Result</th>
-            <th>Function</th>
+            <th>Front</th>
+            <th>Central</th>
+            <th>Back</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>pa-</td>
-            <td>Noun</td>
-            <td>Adjective</td>
-            <td>Forms an adjective from a noun</td>
-          </tr>
-          <tr>
-            <td>wa-</td>
-            <td>Noun</td>
-            <td>Verb</td>
-            <td>Forms a verb from a noun</td>
-          </tr>
-          <tr>
-            <td>ma-</td>
-            <td>Verb</td>
-            <td>Noun</td>
-            <td>Forms a noun from a verb</td>
-          </tr>
-          <tr>
-            <td>ja-</td>
-            <td>Adjective</td>
-            <td>Adverb</td>
-            <td>Forms an adverb from an adjective</td>
+            <td>/i/</td>
+            <td>/a/</td>
+            <td>/u/</td>
           </tr>
         </tbody>
       </table>
-    </div>
 
-    <h3>18.1. Compounding</h3>
-    <p>
-      Compound words are formed by combining lexical stems.
-      The head element occurs last.
-    </p>
+      <h3>2.2. Consonants</h3>
+      <p>
+        The consonant inventory consists of eleven phonemes.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Place of articulation</th>
+            <th>Plosive</th>
+            <th>Nasal</th>
+            <th>Fricative</th>
+            <th>Approximant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bilabial</td>
+            <td>/p/</td>
+            <td>/m/</td>
+            <td></td>
+            <td>/w/</td>
+          </tr>
+          <tr>
+            <td>Alveolar</td>
+            <td>/t/</td>
+            <td>/n/</td>
+            <td>/s/</td>
+            <td>/l/, /r/</td>
+          </tr>
+          <tr>
+            <td>Velar</td>
+            <td>/k/</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Glottal</td>
+            <td></td>
+            <td></td>
+            <td>/h/</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Palatal</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>/j/</td>
+          </tr>
+        </tbody>
+      </table>
 
-    <h3>18.2. Derivational Structure</h3>
-    <p>
-      Derivational prefixes attach directly to the beginning of
-      their base. Their grammatical function is determined by
-      the resulting word class.
-    </p>
-  </section>
+      <h3>2.3. Phoneme Inventory</h3>
+      <p>
+        The phonological system contains fourteen phonemes in total:
+        three vowels and eleven consonants. This inventory represents
+        contrastive sound units, not every sound that may occur in
+        actual pronunciation.
+      </p>
 
-  <section id="reduplication">
-    <h2>19. Reduplication</h2>
-    <p>
-      Reduplication is used to express repetition or emphasis.
-      It is formed by repeating the initial syllable of a word.
-    </p>
-    <p>
-      When the initial syllable ends in a consonant, the repeated
-      portion is limited to the initial syllable itself.
-    </p>
-  </section>
+      <h3>2.4. Phonetic Realization</h3>
+      <p>
+        The phoneme /r/ is normally realized as an alveolar tap [ɾ].
+        In careful or emphatic speech, it may also be realized as a
+        trill [r].
+      </p>
+      <p>
+        The phoneme /j/ represents a palatal approximant, as in English
+        <em>yes</em>. The phoneme /w/ represents a voiced
+        labial-velar approximant.
+      </p>
+      <p>
+        The phonemes /t/ and /k/ may undergo changes in certain
+        environments. Their precise realization depends on surrounding
+        sounds and historical origin.
+      </p>
 
-  <section id="orthography">
-    <h2>20. Orthography</h2>
-    <p>
-      Levanic has its own writing system. The writing system is
-      represented digitally by a dedicated typeface.
-    </p>
+      <h3>2.5. Phonemic and Phonetic Distinctions</h3>
+      <p>
+        The phonemic inventory must be distinguished from the range
+        of sounds actually heard in spoken Levanic.
+      </p>
+      <p>
+        Sounds that are not independent phonemes may nevertheless occur
+        as predictable allophones or as results of historical
+        developments.
+      </p>
+      <p>
+        Therefore, sounds such as [ts], [x], and [ŋ] may occur without
+        necessarily indicating the existence of additional phonemes.
+      </p>
+    </section>
 
-    <h3>20.1. Example Sentence<h3>
-    <p class="levanic-script">
-      Liwan muu anu.
-    <p>
-    
-    <h3>20.2. Transliteration</h3>
-    <p>
-      Latin transliteration may be used when the native script
-      is unavailable. The transliteration represents the
-      phonological structure of the language.
-    </p>
-  </section>
-</main>
-</div>
+    <section id="syllable">
+      <h2>3. Syllable Structure</h2>
 
-<footer>
-  <p>Levanic — The Language of the Levan People</p>
-</footer>
+      <h3>3.1. Syllable Structure</h3>
+      <p>
+        The inherited syllable structure is generally represented as
+        (C)V(C).
+      </p>
+      <p>
+        Older consonant sequences have been simplified in many
+        environments, although their former existence may remain
+        visible in spelling and morphology.
+      </p>
+
+      <h3>3.2. Consonant Clusters</h3>
+      <p>
+        Complex consonant clusters are restricted in ordinary inherited
+        vocabulary. However, certain clusters occur across morpheme
+        boundaries, particularly in inflected forms and compounds.
+      </p>
+      <p>
+        Clusters resulting from the loss of unstressed vowels are often
+        simplified in pronunciation, while their original consonants
+        may remain in spelling.
+      </p>
+
+      <h3>3.3. Final Consonants</h3>
+      <p>
+        In the inherited language, only /m/ and /n/ could normally occur
+        at the end of a syllable.
+      </p>
+      <p>
+        Later phonological developments have allowed other consonants
+        to appear superficially, while the pronunciation of older
+        final consonants has also changed.
+      </p>
+
+      <h3>3.4. Vowels</h3>
+      <p>
+        The phonemic system does not distinguish vowel length, nasal
+        vowels, or diphthongs.
+      </p>
+      <p>
+        Nevertheless, phonetic sequences resembling long vowels or
+        diphthongs may arise through fusion, compensatory lengthening,
+        or the loss of intervening consonants.
+      </p>
+
+      <h3>3.5. Stress</h3>
+      <p>
+        Stress placement cannot be entirely predicted from spelling.
+        It is partly determined by the historical accentual system
+        and morphological structure.
+      </p>
+      <p>
+        In many inherited nouns, stress alternates between the stem
+        and inflectional endings. In some words, this alternation
+        remains even after the original phonological conditions have
+        disappeared.
+      </p>
+
+      <h3>3.6. Tone</h3>
+      <p>
+        Tone does not form phonemic contrasts.
+      </p>
+      <p>
+        Intonation, however, distinguishes declarative, interrogative,
+        imperative, and certain emphatic expressions.
+      </p>
+    </section>
+
+    <section id="sound-changes">
+      <h2>4. Historical Sound Changes</h2>
+      <p>
+        The pronunciation of modern Levanic cannot be derived directly
+        from its spelling.
+      </p>
+      <p>
+        The orthography preserves several historical consonants and
+        distinctions that have undergone merger, weakening, or complete
+        loss in speech.
+      </p>
+      <p>
+        These developments are particularly important in the inflectional
+        system. Different forms of the same word may have different
+        pronunciations because their endings once contained different
+        sounds or followed different stress patterns.
+      </p>
+
+      <h3>4.1. Palatalization</h3>
+      <p>
+        The historical sequence /ti/ developed into [tsi] in many
+        environments. The original spelling is generally retained.
+      </p>
+      <p>
+        Consequently, the sequence <code>ti</code> may be pronounced
+        [tsi], even though /ts/ does not exist as a phoneme.
+      </p>
+      <div class="example">
+        <p><strong>Spelling:</strong> <code>ti</code></p>
+        <p><strong>Pronunciation:</strong> [tsi]</p>
+      </div>
+      <p>
+        This is an environmentally conditioned pronunciation rather
+        than an independent phoneme.
+      </p>
+      <p>
+        A similar development affected /ki/ in certain inherited words,
+        producing [tʃi].
+      </p>
+      <p>
+        This pronunciation is lexically restricted and does not form
+        an independent phonemic contrast in the modern inventory.
+      </p>
+
+      <h3>4.2. Fricativization</h3>
+      <p>
+        The phoneme /k/ weakened in certain historical environments.
+        In particular, intervocalic /k/ may be realized as [x] in
+        words that preserve the older spelling.
+      </p>
+      <div class="example">
+        <p><strong>Historical form:</strong> /aka/</p>
+        <p><strong>Modern spelling:</strong> <code>aka</code></p>
+        <p><strong>One possible pronunciation:</strong> [axa]</p>
+      </div>
+      <p>
+        The resulting [x] is not an independent phoneme, but a
+        phonetic and historical realization of older /k/.
+      </p>
+
+      <h3>4.3. Nasal Assimilation</h3>
+      <p>
+        The alveolar nasal /n/ becomes the velar nasal [ŋ] before /k/
+        in connected speech and many inherited compounds.
+      </p>
+      <p>
+        The spelling generally retains <code>n</code>.
+      </p>
+      <div class="example">
+        <p><strong>Spelling:</strong> <code>nka</code></p>
+        <p><strong>Pronunciation:</strong> [ŋka]</p>
+      </div>
+      <p>
+        The same nasal may become bilabial [m] before /p/ or /w/.
+        These changes are normally not reflected in spelling.
+      </p>
+
+      <h3>4.4. Lenition</h3>
+      <p>
+        Intervocalic consonants weakened in several inherited word
+        classes.
+      </p>
+      <p>
+        The results are not uniform. Some words preserve their original
+        consonants, while others show weakened pronunciations or
+        complete deletion.
+      </p>
+      <p>
+        When an intervocalic consonant disappears, adjacent vowels
+        may come into contact. These vowels may merge in speech,
+        although the historical consonant may remain in spelling.
+      </p>
+
+      <h3>4.5. Loss of Unstressed Vowels</h3>
+      <p>
+        Unstressed vowels disappeared in certain medial syllables.
+        The resulting consonant clusters were subsequently simplified
+        or assimilated.
+      </p>
+      <p>
+        In some words, the lost vowel remains in orthography. In
+        others, spelling was only partially modified, producing
+        differences among related words.
+      </p>
+
+      <h3>4.6. Vowel Reduction</h3>
+      <p>
+        Unstressed /i/, /a/, and /u/ may become centralized or weakened
+        in rapid speech.
+      </p>
+      <p>
+        In certain morphological environments, historically unstressed
+        vowels have disappeared entirely.
+      </p>
+      <p>
+        These developments help explain why the pronunciation of
+        certain endings differs from their spelling.
+      </p>
+
+      <h3>4.7. Compensatory Lengthening</h3>
+      <p>
+        When an intervocalic consonant disappeared, the resulting
+        sequence sometimes fused.
+      </p>
+      <p>
+        In other cases, one of the adjacent vowels became longer,
+        preserving approximately the duration of the original sequence.
+      </p>
+      <p>
+        Such long vowels are phonetic or historically conditioned.
+        They do not establish an independent vowel-length contrast
+        in the phonemic system.
+      </p>
+
+      <h3>4.8. Loss of Historical Consonants</h3>
+      <p>
+        Some formerly pronounced consonants became silent in particular
+        positions.
+      </p>
+      <p>
+        The letters representing these consonants may remain in inherited
+        words and inflected forms.
+      </p>
+      <p>
+        Silent consonants may influence the pronunciation of neighboring
+        vowels or explain irregular alternations between related forms.
+      </p>
+
+      <h3>4.9. Orthographic Preservation</h3>
+      <p>
+        Levanic orthography is conservative.
+      </p>
+      <p>
+        It does not consistently record every later phonetic development.
+        Historical spellings may therefore preserve distinctions that
+        have merged in pronunciation.
+      </p>
+      <p>
+        Conversely, the same written sequence may have different
+        pronunciations in different words because of their historical
+        origins.
+      </p>
+
+      <h3>4.10. Morphological Alternations Caused by Sound Change</h3>
+      <p>
+        Some irregular inflections result from different phonological
+        developments affecting different forms of the same word.
+      </p>
+      <p>
+        An ending may have triggered palatalization, vowel loss, or
+        consonant weakening in one form but not in another.
+      </p>
+      <p>
+        These alternations are now part of the grammatical system
+        and cannot be freely predicted from the modern phonemic
+        inventory.
+      </p>
+
+      <h3>4.11. Additional Historical Developments</h3>
+      <p>
+        The sound changes described in this chapter are not exhaustive.
+        They represent only some of the major developments relevant
+        to the description of modern Levanic.
+      </p>
+      <p>
+        Many other phonological changes may have occurred throughout
+        the history of the language. These may include additional
+        mergers, splits, assimilations, dissimilations, metatheses,
+        deletions, insertions, shifts in place or manner of articulation,
+        changes in voicing, and alterations in stress patterns.
+      </p>
+      <p>
+        Such developments need not affect every word or every
+        morphological environment in the same way. Some may be
+        restricted to particular lexical classes, dialectal forms, or historical periods.
+      </p>
+      <p>
+        The examples presented here should therefore be understood
+        as illustrative rather than as a complete inventory of the
+        historical phonological changes of Levanic.
+      </p>
+    </section>
+
+    <section id="morphology">
+      <h2>5. Morphology</h2>
+
+      <h3>5.1. General Structure</h3>
+      <p>
+        Levanic combines agglutinative and inflectional morphology.
+        Some grammatical categories are expressed by clearly separable
+        suffixes, while others are expressed by endings that carry
+        several grammatical meanings simultaneously.
+      </p>
+      <p>
+        Stem alternations, ablaut, consonant alternations, and
+        suppletion are also important features.
+      </p>
+
+      <h3>5.2. Inflectional Classes</h3>
+      <p>
+        Nouns and verbs belong to different inflectional classes.
+        Class membership determines the form of endings and the
+        possible changes within a stem.
+      </p>
+      <p>
+        Inflectional class cannot always be predicted from the final
+        sound of a word. Some words preserve archaic patterns whose
+        productive formation rules no longer exist.
+      </p>
+
+      <h3>5.3. Stem Alternations</h3>
+      <p>
+        A single lexical item may have several stem forms.
+        These differences may involve vowel alternation, consonant
+        weakening, syllable loss, or changes in stress.
+      </p>
+
+      <h3>5.4. Ablaut</h3>
+      <p>
+        Ablaut is an inherited system of vowel alternation.
+        Certain roots have different vowel grades depending on
+        their grammatical function.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Grade</th>
+            <th>Illustrative form</th>
+            <th>Historical function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Full grade</td>
+            <td><code>pel</code></td>
+            <td>Strong stem</td>
+          </tr>
+          <tr>
+            <td>O-grade</td>
+            <td><code>pol</code></td>
+            <td>Alternative strong stem</td>
+          </tr>
+          <tr>
+            <td>Zero grade</td>
+            <td><code>pl</code></td>
+            <td>Weak stem</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        These forms illustrate the principle of vowel alternation;
+        they are not productive rules applicable to every word.
+        Individual lexical paradigms preserve different historical
+        patterns.
+      </p>
+
+      <h3>5.5. Accent Alternation</h3>
+      <p>
+        Stress may move between the root and the ending in different
+        forms of the same word.
+      </p>
+      <p>
+        In some modern paradigms, this alternation remains even
+        though the original conditions governing stress are no
+        longer present.
+      </p>
+
+      <h3>5.6. Irregularity</h3>
+      <p>
+        Irregular forms are not limited to a small number of exceptional
+        words.
+      </p>
+      <p>
+        Several common nouns, pronouns, and verbs have distinctive
+        paradigms. Their forms must be learned as part of their
+        respective lexical entries.
+      </p>
+    </section>
+
+    <section id="nouns">
+      <h2>6. Nouns</h2>
+
+      <h3>6.1. Gender</h3>
+      <p>
+        Nouns belong to three grammatical genders: masculine,
+        feminine, and neuter.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Gender</th>
+            <th>General associations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Masculine</td>
+            <td>Traditionally associated with certain animate nouns and inherited noun classes.</td>
+          </tr>
+          <tr>
+            <td>Feminine</td>
+            <td>Traditionally associated with certain animate nouns and inherited noun classes.</td>
+          </tr>
+          <tr>
+            <td>Neuter</td>
+            <td>Common among inanimate, abstract, and certain archaic noun classes.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Gender is not determined solely by natural sex or animacy.
+        It is a lexical property of nouns and must be learned with
+        each noun.
+      </p>
+
+      <h3>6.2. Number</h3>
+      <p>
+        Nouns distinguish three grammatical numbers: singular,
+        dual, and plural.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Meaning</th>
+            <th>General formation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Singular</td>
+            <td>One entity</td>
+            <td>Usually unmarked</td>
+          </tr>
+          <tr>
+            <td>Dual</td>
+            <td>Two entities</td>
+            <td>Class-dependent endings</td>
+          </tr>
+          <tr>
+            <td>Plural</td>
+            <td>More than two entities</td>
+            <td>Class-dependent endings</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The dual is particularly common with paired objects, natural
+        pairs, and expressions involving two participants.
+      </p>
+      <p>
+        Some nouns preserve dual forms whose relationship to the
+        singular is no longer transparent.
+      </p>
+
+      <h3>6.3. Cases</h3>
+      <p>
+        Levanic has eight grammatical cases. Their endings vary
+        according to gender, number, and inflectional class.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>Primary function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nominative</td><td>Subjects and citation forms</td></tr>
+          <tr><td>Accusative</td><td>Direct objects and certain destinations</td></tr>
+          <tr><td>Genitive</td><td>Possession, origin, and association</td></tr>
+          <tr><td>Dative</td><td>Recipients, beneficiaries, and indirect objects</td></tr>
+          <tr><td>Ablative</td><td>Source, separation, and movement away</td></tr>
+          <tr><td>Locative</td><td>Place and position</td></tr>
+          <tr><td>Instrumental</td><td>Means, instruments, and manner</td></tr>
+          <tr><td>Vocative</td><td>Direct address</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6.4. Nominal Declension Classes</h3>
+      <p>
+        Nouns are divided into several declension classes.
+        The principal classes are distinguished by their historical
+        stem formations.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Historical stem type</th>
+            <th>General characteristics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Class I</td>
+            <td>Vowel stems</td>
+            <td>Endings often merge with the final vowel.</td>
+          </tr>
+          <tr>
+            <td>Class II</td>
+            <td>Consonant stems</td>
+            <td>Consonant alternations occur before certain endings.</td>
+          </tr>
+          <tr>
+            <td>Class III</td>
+            <td>Nasal stems</td>
+            <td>Nasals may disappear or change their place of articulation.</td>
+          </tr>
+          <tr>
+            <td>Class IV</td>
+            <td>Irregular inherited stems</td>
+            <td>Archaic patterns and suppletion are preserved.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>6.5. Case Endings</h3>
+      <p>
+        There is no single system of case endings shared by all nouns.
+      </p>
+      <p>
+        Each declension class has its own paradigm, and gender and
+        number may also affect the form of the ending.
+      </p>
+      <p>
+        Some endings are shared by several classes, while others
+        occur only with particular historical stems.
+      </p>
+      <p>
+        Consequently, the same grammatical case may have several
+        different surface forms.
+      </p>
+
+      <h3>6.6. Stem Changes in Declension</h3>
+      <p>
+        Nouns may change their stems when endings are attached.
+        Common changes include vowel-grade alternation, final vowel
+        loss, consonant palatalization, and the deletion of unstressed
+        syllables.
+      </p>
+      <p>
+        These changes are particularly common in older nouns and
+        in forms containing endings that once had different stress
+        patterns.
+      </p>
+
+      <h3>6.7. Irregular Nouns</h3>
+      <p>
+        Many frequently used nouns have irregular forms in the
+        singular, dual, and plural.
+      </p>
+      <p>
+        Some use different stems in different cases, while others
+        preserve remnants of older number distinctions or possess
+        suppletive forms.
+      </p>
+      <p>
+        Irregular nouns may not be declined by simply attaching
+        the endings of an ordinary declension class to their
+        dictionary forms.
+      </p>
+
+      <h3>6.8. Articles</h3>
+      <p>
+        Levanic has no obligatory definite or indefinite articles.
+        Definiteness is generally understood through context,
+        word order, and demonstrative expressions.
+      </p>
+    </section>
+
+    <section id="pronouns">
+      <h2>7. Pronouns</h2>
+
+      <h3>7.1. Personal Pronouns</h3>
+      <p>
+        Personal pronouns distinguish person, number, and, in the
+        third-person singular, grammatical gender.
+      </p>
+      <p>
+        Their inflection includes partially irregular forms.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Person</th>
+            <th>Singular</th>
+            <th>Dual</th>
+            <th>Plural</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>First person</td><td><code>mi</code></td><td><code>mira</code></td><td><code>mu</code></td></tr>
+          <tr><td>Second person</td><td><code>ti</code></td><td><code>tira</code></td><td><code>tu</code></td></tr>
+          <tr><td>Third person masculine</td><td><code>ni</code></td><td><code>nira</code></td><td><code>nu</code></td></tr>
+          <tr><td>Third person feminine</td><td><code>na</code></td><td><code>nara</code></td><td><code>nua</code></td></tr>
+          <tr><td>Third person neuter</td><td><code>nu</code></td><td><code>nuru</code></td><td><code>nui</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note">
+        The forms above are nominative citation forms. Oblique forms
+        do not follow a single unified rule.
+      </p>
+
+      <h3>7.2. Case Inflection</h3>
+      <p>
+        Personal pronouns have their own case inflection system.
+        Some forms preserve archaic endings that are no longer
+        productive in ordinary nominal declension.
+      </p>
+      <p>
+        First- and second-person pronouns are particularly irregular.
+        Their accusative and genitive forms may use stems substantially
+        different from their nominative forms.
+      </p>
+
+      <h3>7.3. Reflexive Pronouns</h3>
+      <p>
+        Reflexive pronouns refer to the subject of their clause.
+        They distinguish person and number but follow their own
+        inflectional patterns.
+      </p>
+
+      <h3>7.4. Possessive Pronouns</h3>
+      <p>
+        Possessive pronouns agree with the possessed noun in gender,
+        number, and case.
+      </p>
+      <p>
+        Their stems are historically related to personal pronouns,
+        although several forms are irregular.
+      </p>
+
+      <h3>7.5. Relative and Interrogative Pronouns</h3>
+      <p>
+        Relative and interrogative pronouns are inflected for case.
+        Their forms depend on their grammatical role within the
+        sentence.
+      </p>
+    </section>
+
+    <section id="adjectives">
+      <h2>8. Adjectives and Adverbs</h2>
+
+      <h3>8.1. Adjective Agreement</h3>
+      <p>
+        Adjectives generally precede the nouns they modify.
+        They agree with their nouns in gender, number, and case.
+      </p>
+      <p>
+        Agreement is expressed through different endings depending
+        on the adjective's inflectional class.
+      </p>
+      <p>
+        Some adjectives decline similarly to nouns, while others
+        preserve independent adjectival paradigms.
+      </p>
+
+      <h3>8.2. Adjective Classes</h3>
+      <p>
+        Adjectives belong to several inflectional classes.
+        The most common class has different endings for masculine,
+        feminine, and neuter nouns.
+      </p>
+      <p>
+        Other classes have reduced or irregular paradigms.
+      </p>
+
+      <h3>8.3. Irregular Adjectives</h3>
+      <p>
+        Frequently used adjectives may have irregular comparative
+        forms, stem alternations, or suppletive forms.
+      </p>
+      <p>
+        Some preserve archaic case forms that no longer correspond
+        to productive endings elsewhere in the language.
+      </p>
+
+      <h3>8.4. Adverbs</h3>
+      <p>
+        Adverbs modify verbs, adjectives, and other adverbs.
+        Many are derived from adjectives, although inherited adverbs
+        often have independent forms.
+      </p>
+      <p>
+        Adverbs generally do not agree with the words they modify.
+        However, their formation may preserve older case endings,
+        particularly those historically associated with manner
+        and direction.
+      </p>
+
+      <h3>8.5. Word Order</h3>
+      <p>
+        Attributive adjectives normally precede their nouns.
+        Predicative adjectives occur within the predicate and may
+        be separated from the subject by other sentence elements.
+      </p>
+    </section>
+
+    <section id="numerals">
+      <h2>9. Numerals</h2>
+
+      <h3>9.1. Cardinal Numerals</h3>
+      <p>
+        Cardinal numerals express quantity.
+        They normally precede the nouns they quantify.
+      </p>
+
+      <h3>9.2. Number Agreement</h3>
+      <p>
+        Numerals interact with the number and case of nouns.
+        Certain numeral constructions require particular case forms,
+        while others preserve older structures in which the noun
+        does not agree regularly.
+      </p>
+
+      <h3>9.3. Ordinal Numerals</h3>
+      <p>
+        Ordinal numerals are formed through derivational morphology.
+        They function primarily as adjectives and agree with the
+        nouns they modify.
+      </p>
+
+      <h3>9.4. Irregular Numerals</h3>
+      <p>
+        The most frequently used numerals preserve irregular stems
+        and historical forms.
+      </p>
+      <p>
+        Their inflection cannot always be predicted from ordinary
+        nominal or adjectival paradigms.
+      </p>
+
+      <h3>9.5. Independent Use</h3>
+      <p>
+        Numerals may also function as nominal expressions.
+        In this use, they can receive case endings and participate
+        in ordinary noun phrase structures.
+      </p>
+    </section>
+
+    <section id="verbs">
+      <h2>10. Verbs</h2>
+
+      <h3>10.1. General Structure</h3>
+      <p>
+        Verbs have a complex inflectional system.
+        They distinguish person, number, tense, aspect, mood, and voice.
+      </p>
+      <p>
+        Verbal forms depend on conjugation class and historical
+        stem type.
+      </p>
+
+      <h3>10.2. Conjugation Classes</h3>
+      <p>
+        Verbs belong to several conjugation classes.
+        These classes are based on inherited stem formations rather
+        than merely on the final sound of the verb.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Stem type</th>
+            <th>Characteristics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Class I</td><td>Vowel stem</td><td>Endings may merge with the stem vowel.</td></tr>
+          <tr><td>Class II</td><td>Consonant stem</td><td>Consonant alternations occur in several forms.</td></tr>
+          <tr><td>Class III</td><td>Ablaut stem</td><td>Different vowel grades appear throughout the paradigm.</td></tr>
+          <tr><td>Class IV</td><td>Irregular stem</td><td>Archaic forms and suppletion are preserved.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>10.3. Person and Number</h3>
+      <p>
+        Finite verbs agree with their subjects in person and number.
+        Many conjugation classes have distinct dual forms.
+      </p>
+      <p>
+        Endings vary according to conjugation class.
+        Some verbs preserve different endings in their present
+        and past systems.
+      </p>
+
+      <h3>10.4. Tense</h3>
+      <p>
+        Levanic distinguishes several tenses.
+        The principal categories are present, past, and future.
+      </p>
+      <p>
+        Their expression combines inflectional endings, stem changes,
+        and, in some cases, particles.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tense</th>
+            <th>General formation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Present</td><td>Present stem with personal endings</td></tr>
+          <tr><td>Past</td><td>Past stem, often involving vowel alternation or dental formation</td></tr>
+          <tr><td>Future</td><td>Future form with class-dependent endings</td></tr>
+        </tbody>
+      </table>
+
+      <h3>10.5. Formation of Past Stems</h3>
+      <p>
+        Past stems are not formed by a single universal suffix.
+      </p>
+      <p>
+        Some verbs use dental endings, others use vowel alternations,
+        and frequently used verbs may possess independent past stems.
+      </p>
+      <p>
+        In certain verbs, the past tense is distinguished primarily
+        through stress and vowel grade rather than through an
+        additional consonant.
+      </p>
+
+      <h3>10.6. Aspect</h3>
+      <p>
+        Aspect distinguishes the internal structure of an action.
+        The principal categories include perfective, imperfective,
+        progressive, and habitual aspect.
+      </p>
+      <p>
+        Aspect is expressed through stem formation, inflectional
+        endings, and auxiliary constructions.
+      </p>
+      <p>
+        The same verb may use different methods in different tenses.
+      </p>
+
+      <h3>10.7. Mood</h3>
+      <p>
+        Levanic distinguishes indicative, imperative, subjunctive,
+        conditional, and optative moods.
+      </p>
+      <p>
+        Mood is expressed through combinations of endings and
+        stem alternations.
+      </p>
+      <p>
+        The subjunctive and optative preserve several archaic forms.
+      </p>
+
+      <h3>10.8. Voice</h3>
+      <p>
+        Verbs distinguish active and passive constructions.
+        The passive is expressed through dedicated verbal formations
+        or auxiliary constructions.
+      </p>
+      <p>
+        Certain inherited verbs also possess middle-like forms
+        expressing actions related to the subject itself.
+      </p>
+
+      <h3>10.9. Imperatives</h3>
+      <p>
+        Imperatives distinguish singular and plural forms.
+      </p>
+      <p>
+        Some common verbs, particularly those expressing movement,
+        perception, and speech, use irregular imperative stems.
+      </p>
+
+      <h3>10.10. Participles</h3>
+      <p>
+        Participles are derived from verbal stems and may function
+        as adjectives or nominal expressions.
+      </p>
+      <p>
+        They may preserve distinctions of tense, aspect, and voice.
+      </p>
+
+      <h3>10.11. Infinitives</h3>
+      <p>
+        Infinitives have several historical methods of formation.
+      </p>
+      <p>
+        Some conjugation classes use regular infinitive endings,
+        while others preserve shortened or irregular forms.
+      </p>
+
+      <h3>10.12. Suppletion</h3>
+      <p>
+        Some common verbs use different roots in different parts
+        of their paradigms.
+      </p>
+      <p>
+        These forms cannot be derived through ordinary phonological
+        changes or productive inflection.
+      </p>
+
+      <h3>10.13. Negation</h3>
+      <p>
+        Negation is generally expressed by a particle placed before the finite verb, although its position may vary in subordinate
+        clauses and certain archaic constructions.
+      </p>
+      <p>
+        Some verbs preserve irregular negative forms, and a small
+        number of inherited constructions use suppletive negative
+        stems.
+      </p>
+
+      <h3>10.14. Auxiliary Verbs</h3>
+      <p>
+        Auxiliary verbs are used in the formation of certain tenses,
+        aspects, moods, and passive constructions.
+      </p>
+      <p>
+        Some auxiliaries have irregular paradigms and preserve
+        forms that are no longer productive in ordinary verbs.
+      </p>
+
+      <h3>10.15. Verbal Stem Alternations</h3>
+      <p>
+        Verbal stems may undergo vowel-grade changes, consonant
+        alternations, and changes in stress throughout their
+        paradigms.
+      </p>
+      <p>
+        These alternations are particularly important in inherited
+        verbs and cannot always be predicted from the infinitive.
+      </p>
+    </section>
+
+    <section id="adpositions">
+      <h2>11. Adpositions</h2>
+
+      <h3>11.1. General Structure</h3>
+      <p>
+        Levanic uses both prepositions and postpositions, although
+        postpositions are more common in ordinary speech.
+      </p>
+      <p>
+        Adpositions generally govern particular grammatical cases.
+        The case required by an adposition may depend on its meaning
+        and on the construction in which it occurs.
+      </p>
+
+      <h3>11.2. Case Government</h3>
+      <p>
+        Some adpositions govern only one case, while others may
+        govern different cases according to whether movement,
+        location, origin, or direction is expressed.
+      </p>
+      <p>
+        Certain inherited adpositions preserve case government
+        patterns that are no longer productive elsewhere in the
+        language.
+      </p>
+
+      <h3>11.3. Compound Adpositions</h3>
+      <p>
+        Compound adpositions may develop from combinations of
+        independent words. Their components are not always
+        recognizable in their modern forms.
+      </p>
+    </section>
+
+    <section id="syntax">
+      <h2>12. Syntax</h2>
+
+      <h3>12.1. Basic Word Order</h3>
+      <p>
+        The basic word order of Levanic is subject–object–verb
+        (SOV).
+      </p>
+      <p>
+        However, case marking permits considerable variation.
+        Word order may be changed to express emphasis, contrast,
+        or differences in information structure.
+      </p>
+
+      <h3>12.2. Noun Phrases</h3>
+      <p>
+        Noun phrases may contain determiners, numerals, adjectives,
+        possessors, and other modifiers.
+      </p>
+      <p>
+        Attributive adjectives generally precede the nouns they
+        modify. Possessors normally precede the possessed noun,
+        although alternative orders occur in certain constructions.
+      </p>
+
+      <h3>12.3. Agreement</h3>
+      <p>
+        Agreement occurs between nouns and adjectives, possessive
+        pronouns, and certain other nominal modifiers.
+      </p>
+      <p>
+        Finite verbs agree with their subjects in person and number.
+        Agreement patterns vary according to grammatical category
+        and inflectional class.
+      </p>
+
+      <h3>12.4. Questions</h3>
+      <p>
+        Yes-or-no questions are generally distinguished by
+        interrogative particles, intonation, or both.
+      </p>
+      <p>
+        Content questions use interrogative pronouns and adverbs.
+        These expressions normally occupy the position associated
+        with the grammatical role they fulfil.
+      </p>
+
+      <h3>12.5. Negation</h3>
+      <p>
+        Negative sentences generally contain a negative particle
+        associated with the predicate.
+      </p>
+      <p>
+        The position of the particle may vary according to tense,
+        clause type, and the presence of auxiliary verbs.
+      </p>
+
+      <h3>12.6. Coordination</h3>
+      <p>
+        Clauses and noun phrases may be coordinated through
+        conjunctions.
+      </p>
+      <p>
+        Some conjunctions are placed between the coordinated
+        elements, while others occur at the beginning of the
+        second element or clause.
+      </p>
+
+      <h3>12.7. Subordination</h3>
+      <p>
+        Subordinate clauses may function as arguments, modifiers,
+        or adverbial expressions.
+      </p>
+      <p>
+        Their formation depends on the type of subordinate
+        relationship and may involve conjunctions, particles,
+        or special verbal forms.
+      </p>
+
+      <h3>12.8. Relative Clauses</h3>
+      <p>
+        Relative clauses generally precede the nouns they modify.
+      </p>
+      <p>
+        Relative pronouns are inflected according to their
+        grammatical function within the relative clause.
+        Some constructions instead use particles or reduced
+        verbal forms.
+      </p>
+
+      <h3>12.9. Possession</h3>
+      <p>
+        Possession is commonly expressed through the genitive case.
+        Possessive pronouns and certain possessive constructions
+        may also be used.
+      </p>
+      <p>
+        Some inherited expressions preserve older possessive
+        structures that differ from the ordinary genitive
+        construction.
+      </p>
+
+      <h3>12.10. Emphasis and Information Structure</h3>
+      <p>
+        Word order, stress, particles, and certain constructions
+        are used to emphasize particular elements of a sentence.
+      </p>
+      <p>
+        These devices may interact, and their distribution is
+        not entirely predictable from the grammatical structure
+        alone.
+      </p>
+    </section>
+
+    <section id="derivation">
+      <h2>13. Word Formation</h2>
+
+      <h3>13.1. Derivation</h3>
+      <p>
+        New words may be formed through prefixes, suffixes,
+        stem modifications, and combinations of existing words.
+      </p>
+      <p>
+        The productivity of these processes varies. Some
+        formations remain productive, while others survive
+        only in inherited vocabulary.
+      </p>
+
+      <h3>13.2. Prefixes and Suffixes</h3>
+      <p>
+        Derivational affixes may change the meaning or grammatical
+        category of a word.
+      </p>
+      <p>
+        Certain affixes have several forms depending on the
+        phonological or morphological environment. Others
+        preserve irregular forms in particular lexical groups.
+      </p>
+
+      <h3>13.3. Compounding</h3>
+      <p>
+        Compounds are formed by combining two or more lexical
+        elements.
+      </p>
+      <p>
+        The components of older compounds may have undergone
+        sound changes or morphological reduction, making their
+        original structure difficult to recognize.
+      </p>
+
+      <h3>13.4. Reduplication</h3>
+      <p>
+        Reduplication occurs in certain expressive, distributive,
+        and aspectual formations.
+      </p>
+      <p>
+        Both complete and partial reduplication are attested.
+        The exact form depends on the word and the historical
+        pattern involved.
+      </p>
+
+      <h3>13.5. Conversion</h3>
+      <p>
+        Some words may function as different parts of speech
+        without an overt derivational affix.
+      </p>
+      <p>
+        Such uses are especially common among inherited roots
+        and words whose original grammatical categories have
+        become less distinct.
+      </p>
+    </section>
+
+    <section id="lexicon">
+      <h2>14. Lexicon</h2>
+
+      <h3>14.1. Inherited Vocabulary</h3>
+      <p>
+        The Levanic lexicon contains a substantial body of
+        inherited vocabulary.
+      </p>
+      <p>
+        Many common words preserve irregular forms, unusual
+        sound correspondences, or morphological patterns
+        that are no longer productive.
+      </p>
+
+      <h3>14.2. Semantic Change</h3>
+      <p>
+        Words may undergo changes in meaning over time.
+        A single word may develop several related or unrelated
+        meanings, while older meanings may survive in fixed
+        expressions.
+      </p>
+
+      <h3>14.3. Borrowing</h3>
+      <p>
+        Levanic may incorporate words from other languages.
+        Borrowed words do not necessarily follow the same
+        phonological and morphological patterns as inherited
+        vocabulary.
+      </p>
+      <p>
+        Some borrowed forms are adapted to the ordinary
+        phonological structure of Levanic, while others retain
+        unusual sounds or endings.
+      </p>
+
+      <h3>14.4. Archaic Vocabulary</h3>
+      <p>
+        Certain words survive primarily in formal, religious,
+        poetic, or traditional expressions.
+      </p>
+      <p>
+        Their forms may preserve grammatical distinctions
+        that have disappeared from ordinary speech.
+      </p>
+    </section>
+
+    <section id="orthography">
+      <h2>15. Orthography</h2>
+
+      <h3>15.1. General Principles</h3>
+      <p>
+        Levanic spelling reflects both the language's sound
+        system and its historical development.
+      </p>
+      <p>
+        Orthography is not always a direct representation of
+        modern pronunciation. Some written distinctions preserve
+        older sounds or morphological relationships.
+      </p>
+
+      <h3>15.2. Historical Spellings</h3>
+      <p>
+        Certain letters and letter combinations remain in
+        spelling even when their original pronunciation has
+        changed or disappeared.
+      </p>
+      <p>
+        Consequently, words with similar modern pronunciations
+        may have different spellings, while words with related
+        historical forms may appear less similar than their
+        origins would suggest.
+      </p>
+
+      <h3>15.3. Morphological Spelling</h3>
+      <p>
+        Some spelling conventions preserve distinctions between
+        related forms of the same word.
+      </p>
+      <p>
+        Such conventions may reflect older stem formations,
+        historical suffixes, or consonants that are no longer
+        pronounced in certain environments.
+      </p>
+
+      <h3>15.4. Variation</h3>
+      <p>
+        Historical and regional spelling variants may occur,
+        particularly in older texts and inherited vocabulary.
+      </p>
+      <p>
+        Not every variation represents a difference in meaning
+        or grammatical function.
+      </p>
+    </section>
+
+    <section id="dialects">
+      <h2>16. Dialects and Variation</h2>
+
+      <h3>16.1. Regional Variation</h3>
+      <p>
+        Levanic exhibits regional variation in pronunciation,
+        vocabulary, and grammatical forms.
+      </p>
+      <p>
+        Some dialects preserve distinctions that have disappeared
+        elsewhere, while others have developed innovations
+        not shared by the standard language.
+      </p>
+
+      <h3>16.2. Phonological Variation</h3>
+      <p>
+        Pronunciation may differ between dialects in the
+        realization of consonants, vowels, stress, and
+        historical sound sequences.
+      </p>
+      <p>
+        Certain dialects preserve older pronunciations, whereas
+        others show more extensive sound reduction and
+        phonological restructuring.
+      </p>
+
+      <h3>16.3. Morphological Variation</h3>
+      <p>
+        Inflectional endings and stem forms may differ between
+        dialects.
+      </p>
+      <p>
+        Some dialects retain archaic declension and conjugation
+        patterns, while others have generalized forms that
+        were historically limited to particular classes.
+      </p>
+
+      <h3>16.4. Lexical Variation</h3>
+      <p>
+        Regional vocabulary may include different words for
+        the same concept, as well as words whose meanings
+        differ between dialects.
+      </p>
+
+      <h3>16.5. Standard Language</h3>
+      <p>
+        The standard language provides a common written and
+        grammatical reference.
+      </p>
+      <p>
+        It does not imply that all speakers use identical
+        pronunciation or that regional forms are inherently
+        incorrect.
+      </p>
+    </section>
+
+    <section id="historical-development">
+      <h2>17. Historical Development</h2>
+
+      <h3>17.1. Inherited Structure</h3>
+      <p>
+        Modern Levanic preserves numerous grammatical and
+        phonological features inherited from earlier stages
+        of the language.
+      </p>
+      <p>
+        These features do not necessarily remain productive
+        or transparent to modern speakers.
+      </p>
+
+      <h3>17.2. Morphological Change</h3>
+      <p>
+        Over time, changes in pronunciation have altered
+        the form of many inflectional endings.
+      </p>
+      <p>
+        Formerly distinct endings may have merged, while
+        unrelated endings may have developed similar modern
+        forms. These developments have contributed to the
+        irregularity of modern paradigms.
+      </p>
+
+      <h3>17.3. Analogy</h3>
+      <p>
+        Analogy has influenced the development of nominal
+        and verbal paradigms.
+      </p>
+      <p>
+        Some forms have been remodeled after more frequent
+        patterns, while others have resisted analogical
+        regularization and retained older formations.
+      </p>
+
+      <h3>17.4. Grammaticalization</h3>
+      <p>
+        Independent words and constructions may develop
+        grammatical functions over time.
+      </p>
+      <p>
+        Such developments have contributed to the formation
+        of new particles, endings, and auxiliary constructions.
+      </p>
+
+      <h3>17.5. Loss and Preservation</h3>
+      <p>
+        The history of Levanic includes both the loss of
+        grammatical distinctions and the preservation of
+        archaic forms.
+      </p>
+      <p>
+        The resulting language contains regular patterns
+        alongside irregular paradigms and fossilized
+        constructions.
+      </p>
+    </section>
+
+    <section id="examples">
+      <h2>18. Examples</h2>
+
+      <h3>18.1. General Notes</h3>
+      <p>
+        The examples in this section illustrate selected
+        grammatical structures of Levanic.
+      </p>
+      <p>
+        They are schematic and should not be treated as
+        a complete representation of the language's
+        vocabulary or inflectional paradigms.
+      </p>
+
+      <h3>18.2. Nominal Inflection</h3>
+      <p>
+        A noun may display different stems and endings
+        according to its declension class, gender, number,
+        and case.
+      </p>
+      <p>
+        The precise forms must therefore be learned from
+        the relevant lexical paradigm.
+      </p>
+
+      <h3>18.3. Verbal Inflection</h3>
+      <p>
+        A verb may distinguish person, number, tense,
+        aspect, mood, and voice through combinations of
+        endings and stem alternations.
+      </p>
+      <p>
+        Not all verbs use the same formations, and some
+        common verbs have suppletive paradigms.
+      </p>
+
+      <h3>18.4. Sentence Structure</h3>
+      <p>
+        In an ordinary declarative sentence, the subject
+        and object generally precede the finite verb.
+        Case marking identifies their grammatical roles,
+        allowing other word orders when required by
+        emphasis or discourse structure.
+      </p>
+    </section>
+
+    <section id="conclusion">
+      <h2>19. Concluding Remarks</h2>
+      <p>
+        Levanic is characterized by a complex interaction
+        between inherited phonological patterns, inflectional
+        morphology, irregular paradigms, and syntactic
+        structures.
+      </p>
+      <p>
+        Its modern forms reflect extensive historical
+        development. Some grammatical distinctions remain
+        productive, while others survive only in particular
+        words, expressions, and paradigms.
+      </p>
+      <p>
+        The rules described in this grammar provide a
+        general account of the language. They do not
+        eliminate the existence of lexical exceptions,
+        regional variation, or additional historical
+        developments.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Levanic Grammar</p>
+  </footer>
 
 </body>
 </html>
