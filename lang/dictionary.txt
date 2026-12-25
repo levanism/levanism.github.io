@@ -12,3 +12,6 @@ Noun kuba building
 Verb tim show, teach
 Adjective ma delicious, good
 Adjective ba unpalatable, bad
+Noun ka god
+Noun pat fire
+Noun Isar Isar
