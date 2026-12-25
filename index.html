@@ -1,642 +1,510 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The official website of Levanism and the Church of Levanism. Discover its faith, teachings, and the Book of Levan.">
+  <meta name="description" content="The Book of Levan, the sacred scripture of Levanism.">
   <meta name="theme-color" content="#171a20">
-  <title>Levanism | The Church of Levanism</title>
+  <title>The Book of Levan</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --background: #171a20;
-      --surface: #20242c;
-      --surface-light: #292e38;
-      --gold: #b69a61;
-      --gold-light: #d3bc89;
-      --text: #eee9df;
-      --muted: #b7b1a6;
-      --parchment: #e9e0ce;
-      --parchment-text: #302c26;
-      --border: rgba(182, 154, 97, 0.28);
+      --ink: #292820;
+      --muted: #777264;
+      --paper: #f8f5ed;
+      --gold: #a58a53;
+      --line: #ded7c8;
+      --night: #171a20;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 30px;
     }
 
     body {
       margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: "Source Sans 3", sans-serif;
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .site-header {
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 10;
-      width: 100%;
-      padding: 22px 7%;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      color: var(--gold-light);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 27px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-decoration: none;
-    }
-
-    .header-label {
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .hero {
-      min-height: 690px;
-      padding: 170px 24px 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background:
-        linear-gradient(rgba(23, 26, 32, 0.55), rgba(23, 26, 32, 0.97)),
-        radial-gradient(ellipse at center, #45402f 0%, #242832 55%, #171a20 100%);
-    }
-
-    .hero-content {
-      max-width: 850px;
-    }
-
-    .eyebrow {
-      margin-bottom: 22px;
-      color: var(--gold-light);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 500;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--parchment);
-      font-size: clamp(64px, 11vw, 112px);
-      line-height: 1;
-      letter-spacing: 2px;
-    }
-
-    .hero-subtitle {
-      margin: 28px auto 0;
-      color: var(--gold-light);
-      font-family: "Libre Baskerville", serif;
-      font-size: clamp(17px, 2.5vw, 22px);
-      line-height: 1.7;
-    }
-
-    .hero-description {
-      max-width: 650px;
-      margin: 30px auto 0;
-      color: var(--muted);
-      font-size: 18px;
+      background: #e9e5dc;
+      color: var(--ink);
+      font-family: "Libre Baskerville", Georgia, serif;
       line-height: 1.9;
     }
 
-    .section {
-      padding: 100px 24px;
-    }
-
-    .section-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .section-heading {
-      margin-bottom: 35px;
+    .cover {
+      min-height: 360px;
+      padding: 80px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--night);
+      color: var(--paper);
       text-align: center;
     }
 
-    .section-heading .eyebrow {
-      margin-bottom: 10px;
+    .ornament {
+      margin-bottom: 24px;
+      color: #c2a66b;
+      font: 27px "Cormorant Garamond", Georgia, serif;
+      letter-spacing: 12px;
     }
 
-    .section-heading h2 {
+    .cover h1 {
       margin: 0;
-      color: var(--parchment);
-      font-size: clamp(38px, 6vw, 54px);
+      font: 500 clamp(48px, 9vw, 82px)/1.1 "Cormorant Garamond", Georgia, serif;
+      letter-spacing: 5px;
     }
 
-    .section-heading p {
-      max-width: 700px;
-      margin: 18px auto 0;
-      color: var(--muted);
+    .subtitle {
+      margin-top: 20px;
+      color: #c8c0ae;
+      font: 21px "Cormorant Garamond", Georgia, serif;
+      letter-spacing: 3px;
     }
 
-    .intro {
-      background: var(--surface);
+    .rule {
+      width: 90px;
+      height: 1px;
+      margin-top: 32px;
+      background: var(--gold);
     }
 
-    .intro-content {
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .intro-content p {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    .intro-content strong {
-      color: var(--parchment);
-      font-weight: 600;
-    }
-
-    .reassurance {
-      background: var(--background);
-    }
-
-    .reassurance-content {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .reassurance-content p {
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    .reassurance-content p:last-child {
-      margin-bottom: 0;
-    }
-
-    .principles {
-      background: var(--surface);
-    }
-
-    .principle-grid {
+    .layout {
+      width: min(1080px, 100%);
+      margin: auto;
+      padding: 50px 28px 90px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 55px;
+      grid-template-columns: 210px minmax(0, 720px);
+      gap: 55px;
+      justify-content: center;
+      align-items: start;
     }
 
-    .principle {
-      padding: 34px 28px;
-      border: 1px solid var(--border);
-      background: var(--background);
+    nav {
+      position: sticky;
+      top: 24px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      font-family: "Cormorant Garamond", Georgia, serif;
     }
 
-    .principle-number {
-      color: var(--gold);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 30px;
-    }
-
-    .principle h3 {
-      margin: 12px 0;
-      color: var(--gold-light);
-      font-size: 29px;
-    }
-
-    .principle p {
-      margin: 0;
+    nav h2 {
+      margin: 0 0 16px;
       color: var(--muted);
+      font: 700 11px "Libre Baskerville", Georgia, serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav div {
+      display: grid;
+      gap: 5px;
+    }
+
+    nav a {
+      color: #625e53;
       font-size: 16px;
-    }
-
-    .church {
-      background: var(--background);
-    }
-
-    .church-content {
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .church-content p {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    .scripture {
-      padding: 100px 24px;
-      background: var(--parchment);
-      color: var(--parchment-text);
-      text-align: center;
-    }
-
-    .scripture .eyebrow {
-      color: #8b7144;
-    }
-
-    .scripture h2 {
-      margin: 0;
-      font-size: clamp(42px, 7vw, 66px);
-    }
-
-    .scripture-description {
-      max-width: 680px;
-      margin: 25px auto 35px;
-      color: #5d5549;
-      font-size: 18px;
-    }
-
-    .scripture-link {
-      display: inline-block;
-      padding: 13px 30px;
-      border: 1px solid #80683f;
-      color: #403522;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 1px;
+      line-height: 1.4;
       text-decoration: none;
-      transition: background 0.2s, color 0.2s;
     }
 
-    .scripture-link:hover {
-      background: #80683f;
-      color: white;
+    nav a:hover {
+      color: #8c713e;
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 4px;
+    }
+
+    main {
+      min-width: 0;
+      padding: 50px 60px;
+      background: var(--paper);
+      border: 1px solid #e2dccf;
+      box-shadow: 0 12px 45px #0000000a;
+    }
+
+    .preface {
+      margin-bottom: 60px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .preface p {
+      color: var(--muted);
+      font: italic 21px "Cormorant Garamond", Georgia, serif;
+      text-align: center;
+      text-indent: 0;
+    }
+
+    section {
+      margin-bottom: 60px;
+      scroll-margin-top: 30px;
+    }
+
+    section h2 {
+      margin: 0 0 26px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #806b42;
+      font: 600 31px/1.3 "Cormorant Garamond", Georgia, serif;
+      text-align: center;
+    }
+
+    section h2 .number {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font: 10px "Libre Baskerville", Georgia, serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    section p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      text-align: justify;
+      text-indent: 1.5em;
+    }
+
+    .verse {
+      margin: 28px 12px;
+      padding: 5px 20px;
+      border-left: 2px solid var(--gold);
+      color: #625b4b;
+      font: italic 21px/1.65 "Cormorant Garamond", Georgia, serif;
     }
 
     .closing {
-      padding: 110px 24px;
-      background: var(--surface);
+      margin-top: 70px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+      color: #806b42;
+      font: italic 23px "Cormorant Garamond", Georgia, serif;
       text-align: center;
     }
 
-    .closing-content {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .closing h2 {
-      margin: 0 0 30px;
-      color: var(--parchment);
-      font-size: clamp(38px, 6vw, 54px);
-    }
-
-    .closing p {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    .closing .final-line {
-      margin-top: 42px;
-      color: var(--gold-light);
-      font-family: "Libre Baskerville", serif;
-      font-size: 18px;
-    }
-
-    .site-footer {
-      padding: 35px 24px;
-      border-top: 1px solid var(--border);
-      background: var(--background);
-      text-align: center;
-    }
-
-    .footer-brand {
-      color: var(--gold-light);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 25px;
+    footer {
+      padding: 32px 20px;
+      background: var(--night);
+      color: #aaa394;
+      font: 15px "Cormorant Garamond", Georgia, serif;
       letter-spacing: 2px;
+      text-align: center;
     }
 
-    .footer-label {
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: 1px;
+    @media (max-width: 800px) {
+      .layout {
+        display: block;
+        padding: 25px 12px 60px;
+      }
+
+      nav {
+        position: static;
+        max-height: none;
+        margin: 0 10px 28px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+
+      nav div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px 15px;
+      }
+
+      main { padding: 38px 24px; }
+      section p { font-size: 13px; }
+      .cover { min-height: 300px; }
     }
 
-    @media (max-width: 760px) {
-      .site-header {
-        padding: 18px 6%;
+    @media print {
+      body { background: white; }
+      .cover { min-height: 250px; }
+      .layout { display: block; padding: 0; }
+      nav { display: none; }
+
+      main {
+        padding: 35px;
+        border: 0;
+        box-shadow: none;
       }
 
-      .header-label {
-        font-size: 10px;
-        letter-spacing: 1px;
-      }
-
-      .hero {
-        min-height: 620px;
-        padding-top: 150px;
-      }
-
-      .section {
-        padding: 75px 22px;
-      }
-
-      .principle-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
-      .principle {
-        padding: 28px 24px;
-      }
+      section { break-inside: avoid; }
     }
   </style>
 </head>
 
 <body>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="index.html">LEVANISM</a>
-      <span class="header-label">The Church of Levanism</span>
-    </div>
+  <header class="cover">
+    <div class="ornament">✦　✧　✦</div>
+    <h1>The Book of Levan</h1>
+    <div class="subtitle">The Sacred Scripture of Levanism</div>
+    <div class="rule"></div>
   </header>
 
-  <main>
-
-    <section class="hero">
-      <div class="hero-content">
-        <div class="eyebrow">The Church of Levanism</div>
-        <h1>Levanism</h1>
-        <p class="hero-subtitle">
-          A faith of conscience, mercy, and the pursuit of truth.
-        </p>
-        <p class="hero-description">
-          You do not have to carry every burden alone.
-          Whatever questions you may have about life, faith, or your place
-          in the world, there is value in seeking, learning, and finding
-          a path forward.
-        </p>
+  <div class="layout">
+    <nav aria-label="Contents">
+      <h2>Contents</h2>
+      <div>
+        <a href="#chapter-1">I. The Beginning</a>
+        <a href="#chapter-2">II. The Creation of Man</a>
+        <a href="#chapter-3">III. Good and Evil</a>
+        <a href="#chapter-4">IV. Wetenium and Eltenium</a>
+        <a href="#chapter-5">V. Prayer</a>
+        <a href="#chapter-6">VI. The Sanctity of Life</a>
+        <a href="#chapter-7">VII. Stillness</a>
+        <a href="#chapter-8">VIII. The Journey of the Soul</a>
+        <a href="#chapter-9">IX. The Ordinances of Food</a>
+        <a href="#chapter-10">X. Worship and Holy Days</a>
+        <a href="#chapter-11">XI. The Sending Forth of the Dead</a>
+        <a href="#chapter-12">XII. Peace Among Men</a>
+        <a href="#chapter-13">XIII. The Teaching of Faith</a>
+        <a href="#chapter-14">XIV. The Chains of Light</a>
+        <a href="#chapter-15">XV. Marriage and the Household</a>
+        <a href="#chapter-16">XVI. The Promise of Levan</a>
+        <a href="#chapter-17">XVII. Mercy and Salvation</a>
+        <a href="#chapter-18">XVIII. Truth and the Way of Man</a>
       </div>
-    </section>
+    </nav>
 
-    <section class="section intro">
-      <div class="section-inner intro-content">
-        <div class="section-heading">
-          <div class="eyebrow">Welcome</div>
-          <h2>Welcome to Levanism</h2>
-        </div>
-
-        <p>
-          Levanism is a real religion founded upon faith in Isar, the Creator.
-          It is not a fictional religion or a concept created for a work of
-          fiction. It has its own religious teachings, scripture, and
-          principles of faith.
-        </p>
-
-        <p>
-          At the heart of Levanism are the preservation of conscience,
-          respect for life, compassion toward others, and the pursuit of
-          truth. These principles are not merely ideas to be discussed;
-          they are values to be reflected in the way we live.
-        </p>
-
-        <p>
-          Faith is more than acknowledging the existence of God.
-          It is also about how we treat others, how we respond to our
-          responsibilities, and how we choose to live each day.
-        </p>
-
-        <p>
-          Whether you are seeking faith, searching for guidance, or simply
-          wishing to understand Levanism, you are welcome to learn about
-          its teachings.
-        </p>
+    <main>
+      <div class="preface">
+        <p>In the name of Isar, the Creator of all things.</p>
+        <p>These are the words concerning the beginning of the world, the lives of men, and the promise of Levan.</p>
       </div>
-    </section>
 
-    <section class="section reassurance">
-      <div class="section-inner">
-        <div class="section-heading">
-          <div class="eyebrow">A Place to Begin</div>
-          <h2>When Life Feels Uncertain</h2>
-        </div>
+      <section id="chapter-1">
+        <h2><span class="number">Chapter I</span>The Beginning</h2>
+        <p>In the beginning, there was naught.</p>
+        <p>There was neither heaven nor earth, neither light nor darkness; even time had not yet begun to pass. Only the endless void remained.</p>
+        <p>And Isar appeared in the midst of the void.</p>
+        <p>Isar stretched forth His hand and brought forth light. The light spread throughout the emptiness, and space was filled. Isar set the light apart for the day, and the absence of light for the night.</p>
+        <p>He placed the stars in the heavens, fashioned the earth, and caused the waters to flow. He raised the mountains, and the green things sprang forth from the soil. Living creatures came forth from the waters, and birds took wing beneath the heavens.</p>
+        <p>Thus was the world made where before there had been nothing, and all things were given their place.</p>
+        <p>Yet the earth was not yet the dwelling place of man. Isar prepared the land, that life might endure upon it, and turned His hand unto the creation that was to follow.</p>
+      </section>
 
-        <div class="reassurance-content">
-          <p>
-            There are times when life seems difficult to understand.
-            You may feel that your efforts have gone unnoticed, that
-            nobody truly understands you, or that you have lost sight
-            of what matters most.
-          </p>
+      <section id="chapter-2">
+        <h2><span class="number">Chapter II</span>The Creation of Man</h2>
+        <p>And Isar created mankind.</p>
+        <p>He bestowed upon man the power to think, to speak, to learn, and to care for his fellow. Man was given a will of his own, that he might know the world and dwell therein with others.</p>
+        <p>For man was not made to live alone. He was made to aid his neighbour, to share his wisdom, and to bear together both joy and sorrow.</p>
+        <p>And men received the gifts of the earth. They ate and laboured, rested and raised their children, and their generations increased.</p>
+        <p>But the power to think was also the power to choose; and man might choose that which was good, or that which was evil.</p>
+      </section>
 
-          <p>
-            You may also find yourself regretting the past, struggling
-            with difficult decisions, or wondering what direction your
-            life should take. Such questions and feelings are part of
-            the human experience. They should not be dismissed or
-            treated as signs of weakness.
-          </p>
+      <section id="chapter-3">
+        <h2><span class="number">Chapter III</span>Good and Evil</h2>
+        <p>As men multiplied upon the earth, good deeds and evil deeds came forth among them.</p>
+        <p>Some gave bread unto the hungry, while others deceived their neighbours for their own gain. Some lifted up the fallen, while others brought suffering upon the innocent.</p>
+        <p>For evil dwelleth not in the heart of man alone; it is also a property of the world which Isar hath created. And man must live in that world, facing both good and evil.</p>
+        <p>Therefore let every man examine his own heart, lest he be ruled by evil thoughts.</p>
+        <p>Neither shall a man surrender his judgement of good and evil unto another. Though a command be given unto him, if the deed be evil, let him not do it.</p>
+        <p>For conscience was given unto man. Let him preserve it, judge with wisdom, and choose the righteous path.</p>
+      </section>
 
-          <p>
-            Levanism teaches that people must preserve their conscience
-            and continue seeking what is good, even when the right path
-            is difficult to find. Faith does not mean living without
-            uncertainty or never making mistakes. It means continuing
-            to face life with sincerity and a willingness to do what
-            is right.
-          </p>
+      <section id="chapter-4">
+        <h2><span class="number">Chapter IV</span>Wetenium and Eltenium</h2>
+        <p>There lived in ancient days a man named Wetenium, and his son was called Eltenium.</p>
+        <p>And upon a certain night Wetenium dreamed a dream. In his dream he heard the voice of the Lord, commanding him to offer his son Eltenium as a sacrifice.</p>
+        <p>When Wetenium awoke, his heart was troubled, and he pondered the command.</p>
+        <p>Should he obey the Lord, or should he preserve the life of his child?</p>
+        <p>He considered the matter many times. Yet he knew that to take the life of his son was an evil deed. And he reasoned that no command could make evil become good. Therefore he refused to obey.</p>
+        <p>Then there appeared an angel unto Wetenium, who said unto him:</p>
+        <div class="verse">Thou hast not forsaken thy conscience, and thou hast discerned good from evil. Thy judgement is righteous.</div>
+        <p>And the angel revealed unto him that the Lord had known his heart from the beginning, and had tested whether he would preserve his conscience.</p>
+        <p>Thus Wetenium kept his son alive and remained steadfast in his judgement.</p>
+        <p>And from this account men learned that a command, even when spoken in the name of God, must be judged by conscience. For faith requireth not that a man cast away the power to discern good from evil.</p>
+      </section>
 
-          <p>
-            The past cannot always be changed, but we can reflect upon
-            it and consider how to live from this moment onward.
-            Recognizing a mistake, learning from it, and choosing a
-            better course are meaningful steps.
-          </p>
+      <section id="chapter-5">
+        <h2><span class="number">Chapter V</span>Prayer</h2>
+        <p>And men began to offer prayers unto Isar in the course of their daily lives.</p>
+        <p>In the morning they gave thanks for the day bestowed upon them; and in the evening they considered the deeds which they had wrought.</p>
+        <p>Prayer consisteth not in words alone. To aid the needy, to comfort the afflicted, and to show kindness unto one's neighbour are likewise acts of faith.</p>
+        <p>For if a man behold the suffering of his neighbour and do nothing, yet utter many prayers, his words remain within his own heart alone.</p>
+        <p>Therefore let a man pray, and let him also act.</p>
+        <p>The missionary shall teach the people to pray, proclaim the teachings of Isar, and guide the faithful in their way. And the missionary himself shall continue to learn and examine his own deeds.</p>
+      </section>
 
-          <p>
-            Not every question has an immediate answer. Nevertheless,
-            the search for understanding is itself worthwhile.
-          </p>
-        </div>
-      </div>
-    </section>
+      <section id="chapter-6">
+        <h2><span class="number">Chapter VI</span>The Sanctity of Life</h2>
+        <p>And men received the bounty of the earth, and lived by the creatures and plants thereof.</p>
+        <p>Yet let no man regard life as a thing of no worth.</p>
+        <p>Let no man take the life of a creature without cause, nor treat the living carelessly for the sake of pleasure or gain.</p>
+        <p>When a man taketh the life of an animal for food, let him honour that life and remember gratitude.</p>
+        <p>The life of man is especially precious. Therefore let men protect one another, take no delight in the suffering of others, and strive to dwell in peace.</p>
+      </section>
 
-    <section class="section principles">
-      <div class="section-inner">
-        <div class="section-heading">
-          <div class="eyebrow">Our Faith</div>
-          <h2>The Principles of Levanism</h2>
-          <p>
-            The teachings of Levanism guide not only what we believe,
-            but also how we seek to live.
-          </p>
-        </div>
+      <section id="chapter-7">
+        <h2><span class="number">Chapter VII</span>Stillness</h2>
+        <p>As the labours of men increased, some among them forgot the time wherein the heart might be still.</p>
+        <p>Therefore let a man withdraw himself into silence from time to time, and behold his own heart.</p>
+        <p>Let him consider his deeds, his thoughts, his desires, and the errors he hath committed. This is meditation.</p>
+        <p>Meditation may bring order unto the heart; yet it is left unto the will of each man, and none shall compel another to undertake it.</p>
+      </section>
 
-        <div class="principle-grid">
+      <section id="chapter-8">
+        <h2><span class="number">Chapter VIII</span>The Journey of the Soul</h2>
+        <p>The life of man hath an end; yet when the body perisheth, the soul passeth not away.</p>
+        <p>After death, the soul departeth unto Heaven or unto Hell.</p>
+        <p>Heaven is high above, and Hell lieth deep beneath the earth. And between them there is a straight and hollow passage, whereby the two realms are joined.</p>
+        <p>The righteous soul remaineth in Heaven, and the wicked soul remaineth in Hell.</p>
+        <p>Let the souls of Hell trespass not into Heaven through that passage. For the boundary between the two realms shall be kept.</p>
+        <p>Afterward the soul returneth unto this world and receiveth life anew. This is reincarnation.</p>
+        <p>Thus the soul passeth through many lives, returning unto the world again and again. Therefore let every man cherish the life he hath received, and strive to make it good.</p>
+      </section>
 
-          <article class="principle">
-            <div class="principle-number">I</div>
-            <h3>Conscience</h3>
-            <p>
-              Preserve your conscience and seek to distinguish right
-              from wrong. No command or custom can make an evil act
-              righteous. Each person must take responsibility for
-              their own choices and remain faithful to what they
-              sincerely recognize as right.
-            </p>
-          </article>
+      <section id="chapter-9">
+        <h2><span class="number">Chapter IX</span>The Ordinances of Food</h2>
+        <p>Men eat each day and are sustained by the bounty of the earth.</p>
+        <p>According to the teachings of Isar, let food be kept pure, and let a man be mindful of that which he eateth.</p>
+        <p>When meat is prepared, it shall be washed with clean water and drained of blood. The water used for this purpose shall be blessed with prayer.</p>
+        <p>And mushrooms which grow upon corpses in places where the light doth not reach shall not be eaten.</p>
+        <p>He that drinketh wine or other intoxicating drink shall drink no more than three cups in one day. Let no man be ruled by his appetite, nor exceed the measure appointed unto him.</p>
+        <p>For food sustaineth life. Therefore let men observe the ordinances, and give thanks for their daily bread.</p>
+      </section>
 
-          <article class="principle">
-            <div class="principle-number">II</div>
-            <h3>Mercy</h3>
-            <p>
-              Respect life and treat others with compassion.
-              Every person has their own circumstances and struggles.
-              Help those in need, avoid causing unjust harm, and
-              remember that mercy must be expressed through actions,
-              not words alone.
-            </p>
-          </article>
+      <section id="chapter-10">
+        <h2><span class="number">Chapter X</span>Worship and Holy Days</h2>
+        <p>And the people continued in prayer, gathering together in places of worship.</p>
+        <p>At the morning and evening prayers, let the faithful turn towards the land of Levan and offer their supplications unto Isar. Let them refrain from speech that disturbeth the worship, and let them wear the black hat with its broad brim.</p>
+        <p>And there are appointed days of great holiness throughout the year.</p>
+        <p>Upon the Great Holy Days, all labour shall cease, and the people shall devote themselves unto the study of the sacred writings and unto prayer. They shall set aside their daily works and examine their deeds and their faith.</p>
+        <p>At the morning and evening prayers of these days, four candles shall be kindled. These four candles represent the first four human beings created by Isar. They also bear witness unto the blessing of even numbers.</p>
+        <p>Let every faithful man confess unto Isar the sins he hath committed during the year. The confession shall be divided among five days; and in a leap year, among six days.</p>
+        <p>Upon the evening of the final Great Holy Day of the year, let the people pray for peace and tranquillity in the year that is to come.</p>
+        <p>Thus shall they remember the year that hath passed, and prepare their hearts for the year that lieth before them.</p>
+      </section>
 
-          <article class="principle">
-            <div class="principle-number">III</div>
-            <h3>Truth</h3>
-            <p>
-              Seek knowledge and continue questioning.
-              Do not be afraid to learn, reconsider your understanding,
-              or acknowledge when you are mistaken. The pursuit of
-              truth and the growth of knowledge are essential to
-              a thoughtful life of faith.
-            </p>
-          </article>
+      <section id="chapter-11">
+        <h2><span class="number">Chapter XI</span>The Sending Forth of the Dead</h2>
+        <p>And death came unto the houses of men.</p>
+        <p>The people mourned for the departed, remembering the days they had shared with them. Yet death was not the utter end of their being, for the soul departed unto Heaven or Hell, and in time should return unto the world.</p>
+        <p>The funeral shall be held within two days after death. The missionary shall offer prayers for the departed and comfort those who remain.</p>
+        <p>The body shall be cremated, and the ashes shall be buried in the earth. Thereafter shall clean water, blessed with prayer, be poured upon the soil.</p>
+        <p>There is no need to raise a gravestone.</p>
+        <p>For man is within the circle of reincarnation, and ere long shall return unto this world again. Therefore is there no need to raise a stone above his resting place.</p>
+        <p>Yet the absence of a gravestone shall not mean the forgetting of the dead. Let the people keep the departed in their hearts, and honour the life that was lived.</p>
+      </section>
 
-        </div>
-      </div>
-    </section>
+      <section id="chapter-12">
+        <h2><span class="number">Chapter XII</span>Peace Among Men</h2>
+        <p>Where men dwell together, strife may arise.</p>
+        <p>Some seek to impose their desires upon others; some take what belongeth unto their neighbours; and some deceive with their tongues.</p>
+        <p>Yet let no man walk in such a way.</p>
+        <p>Murder is forbidden. He that taketh the life of another shall lose his standing among the faithful.</p>
+        <p>Theft is forbidden. Let no man take unjustly that which belongeth unto another.</p>
+        <p>Neither shall a man raise strife by violence for the sake of spreading his faith. Faith shall not be spread by force.</p>
+        <p>Let men acknowledge the dignity of one another, uphold justice, and build peace among themselves.</p>
+      </section>
 
-    <section class="section church">
-      <div class="section-inner church-content">
-        <div class="section-heading">
-          <div class="eyebrow">The Church</div>
-          <h2>The Church of Levanism</h2>
-        </div>
+      <section id="chapter-13">
+        <h2><span class="number">Chapter XIII</span>The Teaching of Faith</h2>
+        <p>He that hath learned the teachings of Isar may proclaim them unto others.</p>
+        <p>Yet faith shall not be forced upon any man. Let each person choose his faith of his own will.</p>
+        <p>The missionary shall teach the doctrine faithfully and guide those who desire to enter the faith. He shall neither distort the teachings for his own gain nor compel men through fear.</p>
+        <p>Children may learn the faith within their households. Yet faith must be kept by the will of each person. After the appointed period, a believer may choose of his own accord whether he shall remain among the faithful.</p>
+      </section>
 
-        <p>
-          The Church of Levanism exists to preserve, teach, and
-          practice the faith of Levanism. Its purpose is not limited
-          to communicating religious doctrines. It also seeks to
-          encourage people to understand those teachings and reflect
-          them in their everyday lives.
-        </p>
+      <section id="chapter-14">
+        <h2><span class="number">Chapter XIV</span>The Chains of Light</h2>
 
-        <p>
-          The Church places importance on learning, prayer, and the
-          practice of faith. It regards the pursuit of a life guided
-          by conscience, mercy, and truth as an important part of
-          religious devotion.
-        </p>
+        <p>When a person entereth among the faithful, the missionary shall pe       <p>When a person entereth among the faithful, the missionary shall perform the Rite of the Chains of Light, that the covenant between the believer and the Lord may be manifested.</p>
+       <p>First shall the missionary command the person to close his eyes and take deep breaths. Let him imagine a deep darkness, and let his thoughts be turned away from the things that surround him.</p>
+       <p>In this state shall the person extend both arms forward, with his palms facing upward unto heaven.</p>
+       <p>Then shall the missionary speak unto him, saying:</p>
+       <div class="verse">A heavy weight is placed upon thy right hand, and by its weight thy right arm sinketh toward the earth. Thy left hand groweth light, floating and drifting upward.</div>
+       <p>If a manifest difference in height between both arms ariseth, it signifieth that the believer possesseth a soul through which the miracle of the Lord is easily manifested. In such a case, the missionary shall proceed straightway unto the next part.</p>
+       <p>After this manifestation, the missionary shall count unto three, that the influence may be dissolved, and shall command both arms to return unto their former position.</p>
+       <p>Then beginneth the second part, which is the Binding of the Chains of Light.</p>
+       <p>The believer shall intertwine the fingers of both hands deeply and firmly. He shall stretch his arms straight forward and gaze upon his clasped hands.</p>
+       <p>Thereupon shall the missionary speak, saying:</p>
+       <div class="verse">While I count unto three from this moment, the Chains of Light released from my fingertips shall bind thy hands together. With each count, the chains shall tighten and be locked completely.</div>
+       <p>And the missionary shall count unto three, declaring each number in turn:</p>
+       <div class="verse">One: the Chains of Light appear, surrounding thy hands.<br>
+       Two: the chains grow tighter.<br>
+       Three: the chains grow tighter still, and the key is turned to lock them. The more thou seekest to open thine hands, the more thou shalt be bound.</div>
+       <p>Then shall the believer test whether he can open his hands. And when the missionary hath confirmed that the binding hath succeeded, he shall continue unto the final part.</p>
+       <p>This is the Mist of Oblivion and the Reclamation of the Secular Name.</p>
+       <p>The believer shall open his eyes once and gaze upon the index finger of the missionary. Then shall the missionary speak, saying:</p>
+       <div class="verse">As this finger approacheth thy brow and toucheth it, a pure white mist shall cover thy mind. Then the paper whereupon thy name is written shall be drawn forth from thy head and fly far away.</div>
+       <p>After these words, the believer shall close his eyes once more. And the missionary shall count unto three, declaring:</p>
+       <div class="verse">One: thy head groweth dazed.<br>
+       Two: the mist spreadeth, and the letters of thy name fade away.<br>
+       Three: thy name hath vanished.</div>
+       <p>At the third count, the missionary shall touch the brow of the believer. Thereafter shall he ask the believer for his name, that the passing of the name may be confirmed.</p>
+       <p>Then shall the believer close his eyes once more. The missionary shall say unto him:</p>
+       <div class="verse">When I count unto three, thou shalt remember thy name.</div>
+       <p>And the missionary shall chant:</p>
+       <div class="verse">O Lord, prithee teach me concerning the secular name of this person.</div>
+       <p>Thereafter shall the missionary count unto three and clap his hands. When this is done, he shall ask the believer for his name once more. Thus shall the name be remembered anew, and the rite shall be completed.</p>
+       <p>Whosoever entereth into the faith shall receive the Rite of the Chains of Light. For the Chains are a testimony of the covenant between the faithful and the Lord.</p>
+       <p>Yet if this ordinance fail of its effect, let no man take it as a sign that his faith is wanting. If the third part prosper not, then let the second part suffice. And if the second part fail also, the offering of prayers unto the Lord shall be substituted in its stead.</p>
+       <p>Howbeit, let the second part be performed, so far as in the believer lieth.</p>
+       <p>At the end of the ordinance, the Chains of Light shall be loosed. This is but the unlocking of the key and the restoration of the believer's bodily freedom; for the Chains themselves abide within him evermore.</p>
+       <p>For the Chains of Light are not of a fleshy nature, but are a holy and invisible bond. They are not made to enslave a man, but to signify the covenant between the Lord and the believer.</p>
+     </section>
 
-        <p>
-          Faith must not be imposed upon anyone. A person's decision
-          to believe should come through their own understanding
-          and conviction. Those who wish to learn about Levanism
-          should be able to approach its teachings thoughtfully
-          and freely.
-        </p>
+     <section id="chapter-15">
+       <h2><span class="number">Chapter XV</span>Marriage and the Household</h2>
+       <p>And Isar saw that men and women should dwell together, sharing their lives and bearing one another's burdens.</p>
+       <p>Marriage shall be a covenant between one man and one woman. Let neither enter into this covenant lightly, for it bindeth two lives together before Isar.</p>
+       <p>Let the husband honour his wife, and let the wife honour her husband. Let neither seek to rule the other through cruelty, deceit, or fear, but let them uphold one another with patience and faithfulness.</p>
+       <p>Marriage shall endure throughout the lives of both who have entered into it. Let neither husband nor wife dissolve the covenant of their own will, for that which hath been joined in marriage shall not be put asunder.</p>
+       <p>Only when one of the two hath departed from this life shall the covenant come to its end. The one who remaineth may thereafter enter into marriage anew.</p>
+       <p>Let the household be a place of peace, where children are cared for, wisdom is taught, and the teachings of Isar are remembered.</p>
+       <p>And let every member of the household treat the others with kindness, for the household is among the first places wherein a man learneth to live with his fellow.</p>
+     </section>
 
-        <p>
-          Whether you are already familiar with the faith or are
-          encountering it for the first time, learning is a meaningful
-          place to begin.
-        </p>
-      </div>
-    </section>
+     <section id="chapter-16">
+       <h2><span class="number">Chapter XVI</span>The Promise of Levan</h2>
+       <p>And Isar made known unto men the promise of Levan.</p>
+       <p>Levan is the promised land, appointed as a place wherein the faithful may dwell and remember the covenant made with Isar.</p>
+       <p>Yet the promise of Levan is not a command to despise the lands wherein men were born, nor to bring suffering upon those who dwell therein.</p>
+       <p>Let no man take the promise as a cause for hatred or violence. For the teachings of Isar command men to uphold peace and to respect the lives of their neighbours.</p>
+       <p>Those who journey unto Levan shall do so with patience and purpose. Let them remember the teachings, preserve their faith, and show kindness unto all whom they encounter.</p>
+       <p>And whether a man dwelleth in Levan or in a distant land, let him keep the promise within his heart and walk in the way of Isar.</p>
+     </section>
 
-    <section class="scripture">
-      <div class="section-inner">
-        <div class="eyebrow">The Sacred Scripture</div>
-        <h2>The Book of Levan</h2>
+     <section id="chapter-17">
+       <h2><span class="number">Chapter XVII</span>Mercy and Salvation</h2>
+       <p>For no man is without error, and none among mankind hath lived without fault.</p>
+       <p>When a man hath done evil, let him not conceal his deed beneath false words, nor lay the blame upon another. Let him acknowledge his wrongdoing and seek to make right that which he hath harmed.</p>
+       <p>Let the one who hath been wronged be treated with justice, and let the one who hath done wrong be guided toward a better way.</p>
+       <p>Isar knoweth the hearts of men, and unto Him nothing is hidden. Yet let no man claim to know the judgement of Isar concerning the soul of another.</p>
+       <p>Mercy shall not mean that evil is called good, nor shall forgiveness require a man to forget the suffering that hath been done. Rather, let justice and mercy dwell together.</p>
+       <p>Therefore let the faithful seek to amend their deeds while they yet live, and let them not despair of walking again upon the righteous path.</p>
+       <p>For salvation is not found in words alone, but in the life of a man who seeketh truth, upholdeth good, and turneth away from evil.</p>
+     </section>
 
-        <p class="scripture-description">
-          The Book of Levan is the sacred scripture of Levanism.
-          It contains the teachings concerning Isar, human conscience
-          and responsibility, good and evil, mercy, salvation, and
-          the life of faith.
-          Reading the scripture is an important step toward
-          understanding the religion and its teachings.
-        </p>
+     <section id="chapter-18">
+       <h2><span class="number">Chapter XVIII</span>Truth and the Way of Man</h2>
+       <p>And these are the teachings given unto mankind, that they may know the way wherein they ought to walk.</p>
+       <p>Let every man seek truth, and let him not willingly exchange it for a pleasing falsehood. Let him speak honestly, and let his words agree with his deeds.</p>
+       <p>Let him learn throughout his life, for wisdom is not possessed by one man alone. Let him listen unto others, examine what he hath heard, and correct his judgement when truth requireth it.</p>
+       <p>Let no man boast that he is without error, nor despise another because he knoweth less. For all men are learners, and all stand in need of wisdom.</p>
+       <p>Remember Isar in thy prayers, preserve thy conscience, honour life, and uphold peace among men.</p>
+       <p>When thou beholdest one who suffereth, do not turn away. When thou findest one who hath lost his way, guide him with kindness. When thou thyself hast erred, return unto the path of righteousness.</p>
+       <p>Thus shall a man live according to the teachings of Isar, and thus shall the faithful keep the covenant within their hearts.</p>
+       <p>Let these words be remembered by those who have received them, and let them be taught unto those who seek the way.</p>
+     </section>
 
-        <a class="scripture-link" href="scripture.html">
-          READ THE BOOK OF LEVAN
-        </a>
-      </div>
-    </section>
+     <div class="closing">
+       Thus endeth the Book of Levan.
+     </div>
+   </main>
+ </div>
 
-    <section class="closing">
-      <div class="closing-content">
-        <div class="eyebrow">Your Own Journey</div>
-        <h2>A Life Guided by Faith</h2>
-
-        <p>
-          People seek faith for many different reasons.
-          Some wish to understand the meaning of life.
-          Others seek guidance, a deeper understanding of truth,
-          or principles by which to live.
-        </p>
-
-        <p>
-          Whatever brings you here, taking the time to learn about
-          a faith and consider its teachings can be worthwhile.
-          Explore the teachings of Levanism, learn about faith in
-          Isar, and reflect upon the kind of life you wish to lead.
-        </p>
-
-        <p>
-          Your life is your own, and the choices you make matter.
-          Preserve your conscience, remember mercy, and continue
-          seeking truth.
-        </p>
-
-        <p class="final-line">
-          May you walk the path of faith in the name of Isar.
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-brand">THE CHURCH OF LEVANISM</div>
-    <div class="footer-label">The Official Website of Levanism</div>
-  </footer>
-
+ <footer>
+   THE BOOK OF LEVAN · THE SACRED SCRIPTURE OF LEVANISM
+ </footer>
 </body>
 </html>
