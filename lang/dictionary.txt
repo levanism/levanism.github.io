@@ -1,7 +1,6 @@
 Suffix -an land of - ^ /an/
 Noun anu land ^ /anu/
 Noun ar moving, power ^ /ar/
-Adjective pu unpalatable, bad ^ /bu/
 Verb is exist ^ /is/
 Noun Isar Isar ^ /isar/
 Noun kal god ^ /kal/
@@ -13,6 +12,7 @@ Adjective ma delicious, good ^ /ma/
 Noun pa place ^ /ba/
 Noun pat fire ^ /pat/
 Verb pi live, exist ^ /bi/
+Adjective pu unpalatable, bad ^ /bu/
 Adjective sam peaceful, united, single ^ /sam/
 Verb sammi be peaceful, unite, be one ^ /sammi/
 Interjection sammika hello ^ /sammika/
