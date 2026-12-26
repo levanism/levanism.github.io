@@ -17,3 +17,9 @@ Adjective sam peaceful, united, single ^ /sam/
 Verb sammi be peaceful, unite, be one ^ /sammi/
 Interjection sammika hello ^ /sammika/
 Verb tim show, teach ^ /tim/
+Verb kart make, create ^ /kart/
+Noun pa father ^ /pa/
+Noun ma mother ^ /ma/
+Noun kartpa Creator (religious) ^ /kartpa/
+Noun papa dad ^ /papa/
+Noun mama mam ^ /mama/
