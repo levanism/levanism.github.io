@@ -4,12 +4,18 @@ Noun ar moving, power ^ /ar/
 Verb is exist ^ /is/
 Noun Isar Isar ^ /isar/
 Noun kal god ^ /kal/
+Verb kart make, create ^ /kart/
+Noun kartpa Creator (religious) ^ /kartpa/
 Verb ku cover ^ /ku/
 Noun kupa building ^ /kuba/
 Adjective liw great ^ /lev/
 Noun Liwan Levan ^ /levan/
 Adjective ma delicious, good ^ /ma/
+Noun ma mother ^ /ma/
+Noun mama mam ^ /mama/
 Noun pa place ^ /ba/
+Noun pa father ^ /pa/
+Noun papa dad ^ /papa/
 Noun pat fire ^ /pat/
 Verb pi live, exist ^ /bi/
 Adjective pu unpalatable, bad ^ /bu/
@@ -17,9 +23,3 @@ Adjective sam peaceful, united, single ^ /sam/
 Verb sammi be peaceful, unite, be one ^ /sammi/
 Interjection sammika hello ^ /sammika/
 Verb tim show, teach ^ /tim/
-Verb kart make, create ^ /kart/
-Noun pa father ^ /pa/
-Noun ma mother ^ /ma/
-Noun kartpa Creator (religious) ^ /kartpa/
-Noun papa dad ^ /papa/
-Noun mama mam ^ /mama/
