@@ -1,19 +1,19 @@
-Suffix -an land of -
-Noun anu land
-Noun ar moving, power
-Adjective bu unpalatable, bad
-Verb is exist
-Noun Isar Isar
-Noun kal god
-Verb ku cover
-Noun kupa building ^ kuba
+Suffix -an land of - ^ /an/
+Noun anu land ^ /anu/
+Noun ar moving, power ^ /ar/
+Adjective pu unpalatable, bad ^ /bu/
+Verb is exist ^ /is/
+Noun Isar Isar ^ /isar/
+Noun kal god ^ /kal/
+Verb ku cover ^ /ku/
+Noun kupa building ^ /kuba/
 Adjective liw great ^ /lev/
 Noun Liwan Levan ^ /levan/
-Adjective ma delicious, good
+Adjective ma delicious, good ^ /ma/
 Noun pa place ^ /ba/
-Noun pat fire
+Noun pat fire ^ /pat/
 Verb pi live, exist ^ /bi/
-Adjective sam peaceful, united, single
-Verb sammi be peaceful, unite, be one
-Interjection sammika hello
-Verb tim show, teach
+Adjective sam peaceful, united, single ^ /sam/
+Verb sammi be peaceful, unite, be one ^ /sammi/
+Interjection sammika hello ^ /sammika/
+Verb tim show, teach ^ /tim/
