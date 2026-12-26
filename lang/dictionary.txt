@@ -1,8 +1,6 @@
 Suffix -an land of -
 Noun anu land
 Noun ar moving, power
-Noun pa place ^ ba
-Verb pi live, exist ^ bi
 Adjective bu unpalatable, bad
 Verb is exist
 Noun Isar Isar
@@ -12,7 +10,9 @@ Noun kupa building ^ kuba
 Adjective liw great ^ /lev/
 Noun Liwan Levan ^ /levan/
 Adjective ma delicious, good
+Noun pa place ^ ba
 Noun pat fire
+Verb pi live, exist ^ bi
 Adjective sam peaceful, united, single
 Verb sammi be peaceful, unite, be one
 Interjection sammika hello
