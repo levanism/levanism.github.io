@@ -10,9 +10,9 @@ Noun kupa building ^ kuba
 Adjective liw great ^ /lev/
 Noun Liwan Levan ^ /levan/
 Adjective ma delicious, good
-Noun pa place ^ ba
+Noun pa place ^ /ba/
 Noun pat fire
-Verb pi live, exist ^ bi
+Verb pi live, exist ^ /bi/
 Adjective sam peaceful, united, single
 Verb sammi be peaceful, unite, be one
 Interjection sammika hello
