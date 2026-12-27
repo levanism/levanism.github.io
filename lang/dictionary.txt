@@ -1,9 +1,16 @@
 Suffix -an land of - ^ /an/
 Noun anu land ^ /anu/
 Noun ar moving, power ^ /ar/
+Verb da add
+Noun hak act ^ /hak/
+Verb hak act ^ /hak/
+Verb haw aid ^ /haʕwu/
+Noun hawin aid ^ /hawin/
 Verb is exist ^ /is/
 Noun Isar Isar ^ /isar/
 Noun kal god ^ /kal/
+Verb kan know
+Verb kanhap acknowledge ^ /kanhap/
 Verb kart make, create ^ /kart/
 Noun kartpa Creator (religious) ^ /kartpa/
 Adjective khap able ^ /xap/
@@ -19,6 +26,7 @@ Adjective nam no ^ /nam/
 Noun namis absence ^ /namis/
 Noun pa place ^ /ba/
 Noun pa father ^ /pa/
+Noun pannu accord ^ /pannu/
 Noun papa dad ^ /papa/
 Noun pat fire ^ /pat/
 Verb pi live, exist ^ /bi/
@@ -27,11 +35,3 @@ Adjective sam peaceful, united, single ^ /sam/
 Verb sammi be peaceful, unite, be one ^ /sammi/
 Interjection sammika hello ^ /sammika/
 Verb tim show, teach ^ /tim/
-Noun pannu accord ^ /pannu/
-Verb kan know
-Verb kanhap acknowledge ^ /kanhap/
-Noun hak act ^ /hak/
-Verb hak act ^ /hak/
-Verb da add
-Verb haw aid ^ /haʕwu/
-Noun hawin aid ^ /hawin/
