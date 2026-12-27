@@ -6,6 +6,7 @@ Noun Isar Isar ^ /isar/
 Noun kal god ^ /kal/
 Verb kart make, create ^ /kart/
 Noun kartpa Creator (religious) ^ /kartpa/
+Adjective khap able ^ /xap/
 Verb ku cover ^ /ku/
 Noun kupa building ^ /kuba/
 Adjective liw great ^ /lev/
@@ -13,6 +14,9 @@ Noun Liwan Levan ^ /levan/
 Adjective ma delicious, good ^ /ma/
 Noun ma mother ^ /ma/
 Noun mama mam ^ /mama/
+Adverb nam not
+Adjective nam no
+Noun namis absence
 Noun pa place ^ /ba/
 Noun pa father ^ /pa/
 Noun papa dad ^ /papa/
@@ -23,7 +27,3 @@ Adjective sam peaceful, united, single ^ /sam/
 Verb sammi be peaceful, unite, be one ^ /sammi/
 Interjection sammika hello ^ /sammika/
 Verb tim show, teach ^ /tim/
-Adjective khap able ^ /xap/
-Adverb nam not
-Adjective nam no
-Noun namis absence
