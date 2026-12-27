@@ -34,5 +34,5 @@ Adjective pu unpalatable, bad ^ /bu/
 Adjective sam peaceful, united, single ^ /sam/
 Verb sammi be peaceful, unite, be one ^ /sammi/
 Interjection sammika hello ^ /sammika/
-Verb tim show, teach ^ /tim/
 Verb sullin save ^ /sullin/
+Verb tim show, teach ^ /tim/
