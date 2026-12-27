@@ -23,3 +23,7 @@ Adjective sam peaceful, united, single ^ /sam/
 Verb sammi be peaceful, unite, be one ^ /sammi/
 Interjection sammika hello ^ /sammika/
 Verb tim show, teach ^ /tim/
+Adjective khap able ^ /xap/
+Adverb nam not
+Adjective nam no
+Noun namis absence
