@@ -14,9 +14,9 @@ Noun Liwan Levan ^ /levan/
 Adjective ma delicious, good ^ /ma/
 Noun ma mother ^ /ma/
 Noun mama mam ^ /mama/
-Adverb nam not
-Adjective nam no
-Noun namis absence
+Adverb nam not ^ /nam/
+Adjective nam no ^ /nam/
+Noun namis absence ^ /namis/
 Noun pa place ^ /ba/
 Noun pa father ^ /pa/
 Noun papa dad ^ /papa/
@@ -27,3 +27,11 @@ Adjective sam peaceful, united, single ^ /sam/
 Verb sammi be peaceful, unite, be one ^ /sammi/
 Interjection sammika hello ^ /sammika/
 Verb tim show, teach ^ /tim/
+Noun pannu accord ^ /pannu/
+Verb kan know
+Verb kanhap acknowledge ^ /kanhap/
+Noun hak act ^ /hak/
+Verb hak act ^ /hak/
+Verb da add
+Verb haw aid ^ /haʕwu/
+Noun hawin aid ^ /hawin/
