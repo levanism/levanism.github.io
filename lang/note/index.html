@@ -17,18 +17,27 @@
       box-sizing: border-box;
     }
 
+    html,
     body {
-      min-height: 100vh;
+      width: 100%;
+      height: 100%;
       margin: 0;
+    }
+
+    body {
+      height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       background: #f7f6f2;
       color: #252821;
       font-family: Georgia, "Times New Roman", serif;
     }
 
     header {
-      padding: 42px 24px;
+      flex: 0 0 auto;
+      padding: 12px 18px;
       background: #202820;
       color: #f5f4ed;
       text-align: center;
@@ -36,32 +45,38 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 6vw, 3rem);
+      font-size: clamp(1.25rem, 3.5vw, 2rem);
       font-weight: normal;
       letter-spacing: 0.06em;
+      line-height: 1.35;
     }
 
     main {
-      flex: 1;
-      width: min(100%, 1000px);
-      margin: 0 auto;
-      padding: 32px 24px;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      width: 100%;
+      padding: 12px;
     }
 
     textarea {
       display: block;
       width: 100%;
-      min-height: 60vh;
-      padding: 24px;
-      resize: vertical;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 18px;
+      resize: none;
       border: 1px solid #dedfd8;
       border-radius: 2px;
       outline: none;
       background: #fff;
       color: #252821;
       font-family: "Levanic", serif;
-      font-size: 1.25rem;
-      line-height: 1.8;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      line-height: 1.7;
+      overflow: auto;
     }
 
     textarea:focus {
@@ -69,25 +84,50 @@
     }
 
     footer {
-      padding: 24px 20px;
+      flex: 0 0 auto;
+      padding: 8px 16px;
       background: #202820;
       color: #d4d9d0;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
+      line-height: 1.4;
     }
 
     @media (max-width: 640px) {
       header {
-        padding: 34px 18px;
+        padding: 9px 14px;
       }
 
       main {
-        padding: 20px 14px;
+        padding: 8px;
       }
 
       textarea {
-        min-height: 65vh;
-        padding: 16px;
+        padding: 12px;
+        font-size: 1.05rem;
+      }
+
+      footer {
+        padding: 6px 12px;
+      }
+    }
+
+    @media (max-height: 420px) {
+      header {
+        padding: 5px 12px;
+      }
+
+      h1 {
+        font-size: 1.15rem;
+      }
+
+      main {
+        padding: 6px;
+      }
+
+      footer {
+        padding: 4px 10px;
+        font-size: 0.72rem;
       }
     }
   </style>
