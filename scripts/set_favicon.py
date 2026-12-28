@@ -12,6 +12,10 @@ def favicon_path(page: Path) -> str:
     return "../" * depth + "favicon.png"
 
 def main() -> None:
+    favicon = ROOT / "favicon.png"
+    if not favicon.is_file():
+        raise FileNotFoundError(f"Favicon not found: {favicon}")
+
     updated = 0
     for page in sorted(ROOT.rglob("*.html")):
         if ".git" in page.parts:
